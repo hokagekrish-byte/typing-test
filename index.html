@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing Speed Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2F7;--panel:#fff;--ink:#1B2A4A;--mute:#6B7A99;--acc:#F2A900;--ok:#2E8B57;--bad:#D7263D;--line:#D5DDEA}
+@media (prefers-color-scheme:dark){:root{--bg:#121826;--panel:#1A2235;--ink:#E6ECF5;--mute:#8C9AB5;--line:#2A3550;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:2rem 1.25rem;display:grid;gap:1.5rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;margin:0;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:0 0 .75rem}
+.bar{display:flex;gap:1.5rem;align-items:baseline;flex-wrap:wrap;color:var(--mute)}
+.bar b{color:var(--ink);font-size:1.6rem}
+#timer b{color:var(--acc)}
+.name{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.name input{font:inherit;padding:.55rem .8rem;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);width:14rem}
+.name input:focus{outline:none;border-color:var(--acc)}
+#text{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(1.15rem,3vw,1.5rem);line-height:1.8;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:1.25rem 1.5rem;min-height:9em;cursor:text;color:var(--mute);word-break:break-word}
+#text.focus{border-color:var(--acc)}
+.c{color:var(--ok)}.w{color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent);border-radius:3px}
+.cur{border-left:2px solid var(--acc);margin-left:-2px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{border-color:transparent}}
+@media (prefers-reduced-motion:reduce){.cur{animation:none}}
+#inp{position:absolute;opacity:0;pointer-events:none}
+button{font:inherit;font-weight:600;background:var(--acc);color:#1B2A4A;border:0;border-radius:10px;padding:.65rem 1.2rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.note{color:var(--mute);font-size:.95rem}
+section.lb{background:var(--panel);border-radius:14px;padding:1.25rem 1.5rem;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:.5rem .25rem;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:400;font-size:.9rem}
+td.n,th.n{text-align:right}td.n{font-family:"IBM Plex Mono",monospace}
+tr.me td{color:var(--acc);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>How fast do you type?</h1>
+<div class="name"><label for="nick">Your nickname</label><input id="nick" maxlength="20" placeholder="e.g. Krish"></div>
+<div class="bar"><span id="timer"><b>30</b> s left</span><span><b id="wpm">0</b> wpm</span><span><b id="acc">100</b>% accuracy</span><button id="restart">Restart</button></div>
+<div id="text" tabindex="0" aria-label="Typing passage. Click and start typing."></div>
+<input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-hidden="true">
+<div id="result" class="note">Enter a nickname, click the passage and start typing. The timer starts on your first key.</div>
+<section class="lb"><h2>Leaderboard</h2><div id="lb" class="note">Loading scores…</div></section>
+</main>
+<script>
+// ---- Supabase settings ----
+const SB_URL="https://chnfryfbvlepocmzrnev.supabase.co";
+const SB_KEY="sb_publishable_Nx-pdxt_eBvERpFhh-eA0g_NASFCGnW";
+const H={apikey:SB_KEY,"Content-Type":"application/json"};
+
+const WORDS="the be to of and a in that have it for not on with he as you do at this but his by from they we say her she or an will my one all would there their what so up out if about who get which go me when make can like time no just him know take people into year your good some could them see other than then now look only come its over think also back after use two how our work first well way even new want because any these give day most us".split(" ");
+const T=30;let target="",typed="",start=0,timer=null,done=false;
+const $=id=>document.getElementById(id),textEl=$("text"),inp=$("inp"),nick=$("nick");
+try{nick.value=localStorage.getItem("nick")||""}catch(e){}
+nick.oninput=()=>{try{localStorage.setItem("nick",nick.value.trim())}catch(e){}};
+nick.onkeydown=e=>{if(e.key==="Enter")focusIn()};
+
+function gen(){let a=[];for(let i=0;i<60;i++)a.push(WORDS[Math.random()*WORDS.length|0]);return a.join(" ")}
+function reset(){clearInterval(timer);target=gen();typed="";start=0;done=false;$("timer").innerHTML="<b>"+T+"</b> s left";$("wpm").textContent=0;$("acc").textContent=100;$("result").textContent="Click the passage and start typing. The timer starts on your first key.";render();inp.value=""}
+function render(){let h="";for(let i=0;i<target.length;i++){let cls=i<typed.length?(typed[i]===target[i]?"c":"w"):"";if(i===typed.length&&!done)cls+=" cur";h+=cls?'<span class="'+cls+'">'+target[i]+"</span>":target[i]}textEl.innerHTML=h}
+function stats(el){let ok=0;for(let i=0;i<typed.length;i++)if(typed[i]===target[i])ok++;return{wpm:el>0?Math.round(ok/5/(el/60)):0,acc:typed.length?Math.round(ok/typed.length*100):100}}
+function tick(){const el=(Date.now()-start)/1000,left=Math.max(0,T-Math.floor(el));$("timer").innerHTML="<b>"+left+"</b> s left";const s=stats(el);$("wpm").textContent=s.wpm;$("acc").textContent=s.acc;if(left<=0)finish()}
+function finish(){clearInterval(timer);done=true;const el=Math.min(T,(Date.now()-start)/1000);const s=stats(el);$("wpm").textContent=s.wpm;$("acc").textContent=s.acc;render();$("result").textContent="Done: "+s.wpm+" wpm at "+s.acc+"% accuracy.";save(s)}
+function focusIn(){inp.focus();textEl.classList.add("focus")}
+textEl.onclick=focusIn;
+inp.onblur=()=>textEl.classList.remove("focus");
+inp.oninput=()=>{if(done){inp.value=typed;return}if(!start){start=Date.now();timer=setInterval(tick,250)}typed=inp.value.slice(0,target.length);render();if(typed.length>=target.length)finish()};
+$("restart").onclick=()=>{reset();focusIn()};
+
+async function save(s){
+  const name=nick.value.trim().slice(0,20);
+  if(!name){$("result").textContent+=" Add a nickname above to save your score.";return}
+  if(s.wpm<1||s.wpm>250){$("result").textContent+=" Score not saved.";return}
+  try{
+    const r=await fetch(SB_URL+"/rest/v1/scores",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({name,wpm:s.wpm,acc:s.acc})});
+    if(!r.ok)throw 0;
+    $("result").textContent+=" Score saved. Press Restart to go again.";loadLb();
+  }catch(e){$("result").textContent+=" Couldn't save your score. Check your connection."}
+}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")}
+async function loadLb(){
+  try{
+    const r=await fetch(SB_URL+"/rest/v1/scores?select=name,wpm,acc&order=wpm.desc,acc.desc&limit=200",{headers:H});
+    if(!r.ok)throw 0;
+    const rows=await r.json(),seen=new Set(),top=[];
+    for(const x of rows){const k=x.name.toLowerCase();if(seen.has(k))continue;seen.add(k);top.push(x);if(top.length===20)break}
+    if(!top.length){$("lb").textContent="No scores yet. Finish a test to take first place.";return}
+    const me=nick.value.trim().toLowerCase();
+    let h='<table><tr><th>#</th><th>Typist</th><th class="n">WPM</th><th class="n">Accuracy</th></tr>';
+    top.forEach((x,i)=>{h+='<tr class="'+(x.name.toLowerCase()===me?"me":"")+'"><td>'+(i+1)+"</td><td>"+esc(x.name)+'</td><td class="n">'+(+x.wpm|0)+'</td><td class="n">'+(+x.acc|0)+"%</td></tr>"});
+    $("lb").innerHTML=h+"</table>";
+  }catch(e){$("lb").textContent="Couldn't load the leaderboard. Refresh to try again."}
+}
+reset();loadLb();setInterval(loadLb,30000);
+</script>
+</body>
+</html>
