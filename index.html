@@ -7,192 +7,247 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF2F7;--panel:#fff;--ink:#1B2A4A;--mute:#6B7A99;--acc:#F2A900;--sand:#E8B04B;--ok:#2E8B57;--bad:#D7263D;--line:#D5DDEA}
-@media (prefers-color-scheme:dark){:root{--bg:#121826;--panel:#1A2235;--ink:#E6ECF5;--mute:#8C9AB5;--line:#2A3550;color-scheme:dark}}
+:root{--bg:#EEF2F7;--panel:#fff;--ink:#1B2A4A;--mute:#5F6E8C;--acc:#F2A900;--on:#1B2A4A;--ok:#2E8B57;--bad:#D7263D;--line:#D5DDEA}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#121826;--panel:#1A2235;--ink:#E6ECF5;--mute:#8C9AB5;--line:#2A3550;color-scheme:dark}}
+[data-theme=dark]{--bg:#121826;--panel:#1A2235;--ink:#E6ECF5;--mute:#8C9AB5;--line:#2A3550;color-scheme:dark}
+[data-theme=ocean]{--bg:#0B2733;--panel:#103746;--ink:#E3F4F8;--mute:#8DB5C2;--acc:#3CC8C8;--on:#0B2733;--ok:#7BE0A0;--bad:#FF7A7A;--line:#1E4E5F;color-scheme:dark}
+[data-theme=neon]{--bg:#0D0D12;--panel:#17171F;--ink:#F2F2F7;--mute:#9A9AB0;--acc:#B8FF3C;--on:#0D0D12;--ok:#3CF2FF;--bad:#FF3C8A;--line:#2A2A38;color-scheme:dark}
+[data-theme=sakura]{--bg:#FFF1F4;--panel:#fff;--ink:#4A2030;--mute:#8E5E6E;--acc:#E85D8A;--on:#fff;--ok:#2E8B57;--bad:#C2185B;--line:#F3D3DC}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif}
-main{max-width:900px;margin:0 auto;padding:2rem 1.25rem;display:grid;gap:1.25rem}
-h1{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;margin:0;letter-spacing:-.02em}
-h2{font-size:1.2rem;margin:0 0 .75rem}
-.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+main{max-width:900px;margin:0 auto;padding:1.5rem 1rem 3rem;display:grid;gap:1rem}
+h1{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:800;margin:0}
+h2{font-size:1.15rem;margin:0 0 .75rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem 1.25rem;display:grid;gap:.75rem}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
 .lbl{color:var(--mute);min-width:6.5rem}
-.opt{background:var(--panel);color:var(--ink);border:2px solid var(--line);font-weight:600}
-.opt.on{background:var(--acc);border-color:var(--acc);color:#1B2A4A}
-input.t{font:inherit;padding:.55rem .8rem;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);width:14rem}
-input.t:focus{outline:none;border-color:var(--acc)}
-.bar{display:flex;gap:1.5rem;align-items:baseline;flex-wrap:wrap;color:var(--mute)}
-.bar b{color:var(--ink);font-size:1.6rem}
-#timer b{color:var(--acc)}
-.sand{display:flex;align-items:center;gap:.6rem}
-.tube{flex:1;height:18px;border-radius:9px;background:var(--panel);border:2px solid var(--line);overflow:hidden}
-#fill{height:100%;width:100%;background:repeating-linear-gradient(45deg,var(--sand) 0 6px,#D99A2B 6px 12px);transition:width .25s linear}
-.hg{font-size:1.4rem}
-#text{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(1.1rem,3vw,1.45rem);line-height:1.8;height:calc(1.8em*5 + 2.5rem);overflow:hidden;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:1.25rem 1.5rem;cursor:text;color:var(--mute);word-break:break-word;white-space:pre-wrap}
+button,select{font:inherit;font-weight:600;border-radius:10px;padding:.5rem 1rem;min-height:40px;cursor:pointer;border:2px solid var(--acc);background:var(--acc);color:var(--on)}
+.opt,select{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.opt.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input.t{font:inherit;padding:.5rem .75rem;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:13rem}
+label.ck{display:flex;gap:.35rem;align-items:center;cursor:pointer}
+.bar{display:flex;gap:1.25rem;align-items:baseline;flex-wrap:wrap;color:var(--mute)}
+.bar b{color:var(--ink);font-size:1.5rem}#timer b{color:var(--acc)}
+.tube{height:14px;border-radius:7px;background:var(--bg);border:2px solid var(--line);overflow:hidden}
+#fill{height:100%;width:100%;background:repeating-linear-gradient(45deg,#E8B04B 0 6px,#D99A2B 6px 12px);transition:width .25s linear}
+.wrap{position:relative}
+#text{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(1.05rem,3vw,1.4rem);line-height:1.8;height:calc(1.8em*4 + 2rem);overflow:hidden;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:1rem 1.25rem;cursor:text;color:var(--mute);word-break:break-word;white-space:pre-wrap}
 #text.focus{border-color:var(--acc)}
-.c{color:var(--ok)}.w{color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent);border-radius:3px}
+.c{color:var(--ok)}.w{color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent);border-radius:3px}
 .cur{border-left:2px solid var(--acc);margin-left:-2px}
-#inp{position:absolute;opacity:0;pointer-events:none}
-button{font:inherit;font-weight:600;background:var(--acc);color:#1B2A4A;border:0;border-radius:10px;padding:.55rem 1.1rem;cursor:pointer}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.note{color:var(--mute);font-size:.95rem}
-section.lb{background:var(--panel);border-radius:14px;padding:1.25rem 1.5rem;border:1px solid var(--line)}
-table{width:100%;border-collapse:collapse}
-td,th{padding:.5rem .25rem;text-align:left;border-bottom:1px solid var(--line)}
-th{color:var(--mute);font-weight:400;font-size:.9rem}
-td.n,th.n{text-align:right}td.n{font-family:"IBM Plex Mono",monospace}
-tr.me td{color:var(--acc);font-weight:600}
+#cd{position:absolute;inset:0;display:none;place-items:center;font-size:4rem;font-weight:800;color:var(--acc);background:color-mix(in srgb,var(--panel) 80%,transparent);border-radius:12px}
+#inp{position:absolute;opacity:0;width:1px;height:1px;left:0;top:0}
+kbd{font-family:"IBM Plex Mono",monospace;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 .35rem;font-size:.85em}
+.note{color:var(--mute);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem}
+.grid div{background:var(--bg);border-radius:10px;padding:.6rem .8rem}.grid b{display:block;font-size:1.5rem}
+.pb{font-weight:800;font-size:1.15rem;padding:.6rem .9rem;border-radius:10px;background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.pop{animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+svg{width:100%;height:auto;display:block}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
+td,th{padding:.45rem .3rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:400;font-size:.88rem}.n{text-align:right;font-family:"IBM Plex Mono",monospace}
+tr.me td{color:var(--acc);font-weight:700}
 .own{background:linear-gradient(90deg,#F2A900,#FF6B6B,#B25BFF);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
-.tag{font-size:.7rem;background:var(--acc);color:#1B2A4A;border-radius:6px;padding:.1rem .4rem;margin-left:.4rem;font-weight:700}
-.mini{padding:.15rem .45rem;font-size:.8rem;margin-left:.3rem;background:var(--line);color:var(--ink)}
-.mini.r{background:var(--bad);color:#fff}
+.tag{font-size:.7rem;background:var(--acc);color:var(--on);border-radius:6px;padding:.1rem .4rem;margin-left:.3rem}
+.mini{min-height:30px;padding:.1rem .45rem;font-size:.8rem;margin-left:.3rem;background:var(--line);border-color:var(--line);color:var(--ink)}
 #admin{display:none;border:2px dashed var(--acc)}
+[hidden]{display:none!important}
+body.rm *{animation:none!important;transition:none!important}
+@media (max-width:600px){.lbl{min-width:100%}input.t{width:100%}#authbox button{flex:1}.bar{gap:.9rem}.bar b{font-size:1.25rem}}
 </style>
 </head>
 <body>
 <main>
-<h1>How fast do you type?</h1>
-<div class="row" id="authbox"><input class="t" id="un" maxlength="20" placeholder="Username" autocomplete="username"><input class="t" id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"><button id="login">Log in</button><button class="opt" id="signup">Sign up</button></div>
-<div class="row" id="userbox" style="display:none"><span>Logged in as <b id="who"></b></span><button class="opt" id="logout">Log out</button></div>
-<div class="row"><button class="opt" id="snd">🔊 Sound on</button><span id="nst" class="note"></span></div>
+<div class="top"><h1>⌨️ Typing Speed Test</h1>
+<div class="row"><select id="theme" aria-label="Theme"><option value="">Auto theme</option><option value="light">Light</option><option value="dark">Dark</option><option value="ocean">Ocean</option><option value="neon">Neon</option><option value="sakura">Sakura</option></select>
+<button class="opt" id="snd"></button><button class="opt" id="mot"></button></div></div>
+
+<section class="card"><div class="row" id="authbox"><input class="t" id="un" maxlength="20" placeholder="Username" autocomplete="username"><input class="t" id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"><button id="login">Log in</button><button class="opt" id="signup">Sign up</button></div>
+<div class="row" id="userbox" hidden><span>Logged in as <b id="who"></b></span><button class="opt" id="logout">Log out</button></div>
+<span id="nst" class="note"></span></section>
+
+<section class="card">
 <div class="row" id="times"><span class="lbl">Time</span></div>
+<div class="row"><span class="lbl">Custom</span><input class="t" id="ctime" style="width:8rem" placeholder="3 or 1:30"><button class="opt" id="cset">Set</button><span class="note" id="cnote">15 sec to 60 min</span></div>
 <div class="row" id="levels"><span class="lbl">Difficulty</span></div>
-<div class="bar"><span id="timer"><b>0:30</b> left</span><span><b id="wpm">0</b> wpm</span><span><b id="acc">100</b>% accuracy</span><button id="restart">Restart</button></div>
-<div class="sand"><span class="hg" aria-hidden="true">⏳</span><div class="tube"><div id="fill"></div></div></div>
-<div id="text" tabindex="0" aria-label="Typing passage. Click and start typing."></div>
-<input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-hidden="true">
-<div id="result" class="note"></div>
-<section class="lb"><h2 id="lbt">Leaderboard</h2><div id="lb" class="note">Loading scores…</div></section>
-<section class="lb" id="admin"><h2>🛠️ Owner panel</h2><div class="row"><input class="t" id="an" maxlength="20" placeholder="Nickname"><button class="opt" id="aunban">Unban</button><button class="opt" id="afree">Delete account</button></div>
-<p class="note" id="ast">On the leaderboard, 🗑 deletes that score and 🚫 bans the player (and removes all their scores).</p></section>
+<div class="row"><span class="lbl">Practice extras</span><label class="ck"><input type="checkbox" id="xp"> Punctuation</label><label class="ck"><input type="checkbox" id="xn"> Numbers</label><label class="ck"><input type="checkbox" id="xh"> Hard words</label></div>
+<span class="note">Tests with practice extras go to your history and personal bests, not the public leaderboard.</span>
+</section>
+
+<section class="card">
+<div class="bar"><span id="timer"><b>0:30</b> left</span><span><b id="wpm">0</b> wpm</span><span><b id="acc">100</b>% accuracy</span></div>
+<div class="tube" aria-hidden="true"><div id="fill"></div></div>
+<div class="wrap"><div id="text" tabindex="0" aria-label="Typing passage"></div><div id="cd" aria-live="assertive"></div></div>
+<input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type here">
+<div class="row"><button id="startb">Start test</button><button class="opt" id="restart">Restart</button><span class="note"><kbd>Enter</kbd> start · <kbd>Esc</kbd> restart · <kbd>Tab</kbd> move between options</span></div>
+</section>
+
+<section class="card" id="res" hidden aria-live="polite"><h2>Results</h2>
+<div id="pbmsg" class="pb"></div>
+<div class="grid"><div><span class="note">WPM</span><b id="rw"></b></div><div><span class="note">Accuracy</span><b id="ra"></b></div><div><span class="note">Keystrokes</span><b id="rk"></b></div><div><span class="note">Mistakes</span><b id="re"></b></div></div>
+<div id="chart"></div><span class="note" id="rmode"></span>
+<div class="row"><button id="share">📤 Share result</button><button class="opt" id="again">Try again</button><span class="note" id="shn"></span></div></section>
+
+<section class="card"><h2 id="lbt">Leaderboard</h2>
+<div class="row"><select id="fd" aria-label="Duration"></select><select id="fl" aria-label="Difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select><select id="fp" aria-label="Time period"><option value="all">All time</option><option value="week">This week</option><option value="today">Today</option></select></div>
+<div id="lb" class="tw note">Loading…</div></section>
+
+<section class="card" id="hist" hidden><h2>Your history</h2><div id="hl" class="tw note"></div></section>
+
+<section class="card" id="admin"><h2>🛠️ Owner panel</h2><div class="row"><input class="t" id="an" maxlength="20" placeholder="Username"><button class="opt" id="aunban">Unban</button><button class="opt" id="afree">Delete account</button></div><p class="note" id="ast">On the leaderboard, 🗑 deletes a score and 🚫 bans a player.</p></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-const SB_URL="https://chnfryfbvlepocmzrnev.supabase.co";
-const SB_KEY="sb_publishable_Nx-pdxt_eBvERpFhh-eA0g_NASFCGnW";
-const sb=supabase.createClient(SB_URL,SB_KEY);
-
+const sb=supabase.createClient("https://chnfryfbvlepocmzrnev.supabase.co","sb_publishable_Nx-pdxt_eBvERpFhh-eA0g_NASFCGnW");
 const EASY="the be to of and a in that have it for not on with he as you do at this but his by from they we say her she or an will my one all would there their what so up out if about who get which go me when make can like time no just him know take people into year your good some could them see other than then now look only come its over think also back after use two how our work first well way even new want because any these give day most us".split(" ");
 const NORMAL="about against already although animal answer because before between building business certain change children company country different during early enough example family father follow friend government group however important interest language learning little market minute morning mother number office often person picture problem question quickly remember results science second should simple student system teacher through together toward travel understand village weather window without wonderful yesterday".split(" ");
+const HARDW="rhythm queue mnemonic pharaoh conscientious onomatopoeia bureaucracy entrepreneur xylophone silhouette phenomenon acquiesce hierarchy pneumonia rendezvous surveillance questionnaire idiosyncrasy juxtapose miscellaneous psychology accommodate".split(" ");
 const SYM="!@#$%^&*()-_=+[]{};:'\",.<>/?";
 const TIMES=[[30,"30 sec"],[60,"1 min"],[120,"2 min"],[300,"5 min"],[600,"10 min"]];
 const LEVELS=[["easy","Easy"],["normal","Normal"],["hard","Hard"]];
-const r=a=>a[Math.random()*a.length|0];
-const cap=w=>w[0].toUpperCase()+w.slice(1);
+const r=a=>a[Math.random()*a.length|0],cap=w=>w[0].toUpperCase()+w.slice(1),$=id=>document.getElementById(id);
+const textEl=$("text"),inp=$("inp");
+let T=30,level="easy",target="",typed="",keys=0,errs=0,start=0,timer=null,running=false,counting=false,done=false,samples=[],last=null;
+let sound=true,rm=matchMedia("(prefers-reduced-motion: reduce)").matches,ac=null,myName="",uid=null,pb=null,owner=false,owners=new Set();
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 
-let T=30,level="easy",target="",typed="",start=0,timer=null,done=false,sound=true,ac=null;
-const $=id=>document.getElementById(id),textEl=$("text"),inp=$("inp");
-try{sound=localStorage.getItem("snd")!=="0"}catch(e){}
+// ---- settings: theme, sound, motion ----
+function applyPrefs(){document.documentElement.toggleAttribute("data-theme",!!$("theme").value);if($("theme").value)document.documentElement.dataset.theme=$("theme").value;
+  document.body.classList.toggle("rm",rm);$("snd").textContent=sound?"🔊 Sound on":"🔇 Sound off";$("mot").textContent=rm?"🧘 Motion off":"✨ Motion on";
+  $("snd").setAttribute("aria-pressed",sound);$("mot").setAttribute("aria-pressed",!rm)}
+$("theme").value=ls("theme")||"";if(ls("snd")==="0")sound=false;if(ls("rm"))rm=ls("rm")==="1";applyPrefs();
+$("theme").onchange=()=>{ls("theme",$("theme").value);applyPrefs()};
+$("snd").onclick=()=>{sound=!sound;ls("snd",sound?"1":"0");applyPrefs()};
+$("mot").onclick=()=>{rm=!rm;ls("rm",rm?"1":"0");applyPrefs()};
 
-function word(){
-  if(level==="easy")return r(EASY);
-  if(level==="normal"){let w=r(Math.random()<.5?EASY:NORMAL);if(Math.random()<.2)w=cap(w);if(Math.random()<.15)w+=r([",",".","?","!"]);return w}
-  const p=Math.random();
-  if(p<.2)return String(Math.random()*10000|0);
-  if(p<.35){let s="";for(let i=0;i<2+(Math.random()*3|0);i++)s+=r(SYM);return s}
-  let w=r(NORMAL.concat(EASY));
-  if(Math.random()<.35)w=cap(w);
-  if(Math.random()<.3)w=r(["(","[","\"","#","@","$"])+w;
-  if(Math.random()<.4)w+=r([",",".",";",":","!","?",")","%","]","\"","123".slice(0,1+(Math.random()*3|0))]);
-  return w;
-}
-function more(n){let a=[];for(let i=0;i<n;i++)a.push(word());return a.join(" ")}
+// ---- text generation ----
+const opt=()=>({p:$("xp").checked,n:$("xn").checked,h:$("xh").checked});
+const extras=()=>{const o=opt();return(o.p?"p":"")+(o.n?"n":"")+(o.h?"h":"")};
+function word(){const o=opt();let w;
+  if(o.h&&Math.random()<.3)w=r(HARDW);
+  else if(level==="easy")w=r(EASY);
+  else if(level==="normal"){w=r(Math.random()<.5?EASY:NORMAL);if(Math.random()<.2)w=cap(w);if(Math.random()<.15)w+=r([",",".","?","!"])}
+  else{const p=Math.random();if(p<.2)w=String(Math.random()*10000|0);else if(p<.35){w="";for(let i=0;i<2+(Math.random()*3|0);i++)w+=r(SYM)}
+    else{w=r(NORMAL.concat(EASY));if(Math.random()<.35)w=cap(w);if(Math.random()<.3)w=r(["(","[","\"","#","@","$"])+w;if(Math.random()<.4)w+=r([",",".",";",":","!","?",")","%"])}}
+  if(o.n&&Math.random()<.2)w=String(Math.random()*1000|0);
+  if(o.p&&Math.random()<.25)w+=r([",",".","!","?",";",":"]);
+  return w}
+const more=n=>Array.from({length:n},word).join(" ");
 
-function buttons(box,list,cur,fn){
-  list.forEach(([v,l])=>{const b=document.createElement("button");b.className="opt"+(v===cur?" on":"");b.textContent=l;
-    b.onclick=()=>{[...box.querySelectorAll("button")].forEach(x=>x.classList.remove("on"));b.classList.add("on");fn(v);reset();loadLb();focusIn()};box.appendChild(b)});
-}
-buttons($("times"),TIMES,T,v=>T=v);
-buttons($("levels"),LEVELS,level,v=>level=v);
+// ---- options ----
+function buttons(box,list,cur,fn){list.forEach(([v,l])=>{const b=document.createElement("button");b.className="opt"+(v===cur?" on":"");b.textContent=l;
+  b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");fn(v);changed()};box.appendChild(b)})}
+buttons($("times"),TIMES,T,v=>T=v);buttons($("levels"),LEVELS,level,v=>level=v);
+["xp","xn","xh"].forEach(id=>$(id).onchange=changed);
+function changed(){reset();syncFilters();loadPB()}
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const durLabel=t=>(TIMES.find(x=>x[0]===t)||[0,"Custom "+fmt(t)])[1];
+$("cset").onclick=()=>{const v=$("ctime").value.trim();let sec=v.includes(":")?(+v.split(":")[0]||0)*60+(+v.split(":")[1]||0):Math.round(parseFloat(v)*60);
+  if(!(sec>=15&&sec<=3600)){$("cnote").textContent="❌ Enter 15 sec to 60 min, e.g. 2 or 2:30";return}
+  T=sec;$("times").querySelectorAll("button").forEach(b=>b.classList.remove("on"));$("cnote").textContent="✅ Set to "+fmt(T);changed()};
+$("ctime").onkeydown=e=>{if(e.key==="Enter"){e.stopPropagation();$("cset").click()}};
 
-function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
-function reset(){clearInterval(timer);target=more(80);typed="";start=0;done=false;$("timer").innerHTML="<b>"+fmt(T)+"</b> left";$("fill").style.width="100%";$("wpm").textContent=0;$("acc").textContent=100;
-  $("result").textContent="Pick a time and difficulty, click the passage and start typing. The timer starts on your first key.";inp.value="";render()}
-function render(){let h="";for(let i=0;i<target.length;i++){const ch=target[i].replace("&","&amp;").replace("<","&lt;");let cls=i<typed.length?(typed[i]===target[i]?"c":"w"):"";if(i===typed.length&&!done)cls+=" cur";h+=cls?'<span class="'+cls.trim()+'">'+ch+"</span>":ch}
-  textEl.innerHTML=h;const c=textEl.querySelector(".cur");if(c)textEl.scrollTop=Math.max(0,c.offsetTop-textEl.offsetTop-textEl.clientHeight/3)}
-function stats(el){let ok=0;for(let i=0;i<typed.length;i++)if(typed[i]===target[i])ok++;return{wpm:el>0?Math.round(ok/5/(el/60)):0,acc:typed.length?Math.round(ok/typed.length*100):100}}
-function tick(){const el=(Date.now()-start)/1000,left=Math.max(0,Math.ceil(T-el));$("timer").innerHTML="<b>"+fmt(left)+"</b> left";$("fill").style.width=Math.max(0,100-el/T*100)+"%";
+// ---- test ----
+function reset(){clearInterval(timer);clearInterval(counting);counting=false;running=false;done=false;target=more(80);typed="";keys=errs=0;start=0;samples=[];
+  $("timer").innerHTML="<b>"+fmt(T)+"</b> left";$("fill").style.width="100%";$("wpm").textContent=0;$("acc").textContent=100;$("cd").style.display="none";inp.value="";render()}
+function render(){let h="";for(let i=0;i<target.length;i++){const ch=target[i].replace("&","&amp;").replace("<","&lt;");let c=i<typed.length?(typed[i]===target[i]?"c":"w"):"";if(i===typed.length&&running)c+=" cur";h+=c?'<span class="'+c.trim()+'">'+ch+"</span>":ch}
+  textEl.innerHTML=h;const k=textEl.querySelector(".cur");if(k)textEl.scrollTop=Math.max(0,k.offsetTop-textEl.offsetTop-textEl.clientHeight/3)}
+function stats(el){let ok=0;for(let i=0;i<typed.length;i++)if(typed[i]===target[i])ok++;return{wpm:el>0?Math.round(ok/5/(el/60)):0,acc:keys?Math.round((keys-errs)/keys*100):100}}
+function focusIn(){inp.focus({preventScroll:true});textEl.classList.add("focus")}
+function begin(){if(counting||running)return;if(done)reset();focusIn();$("res").hidden=true;let n=3;const cd=$("cd");cd.style.display="grid";cd.textContent=n;beep(440,.08,"sine",.1);
+  counting=setInterval(()=>{n--;if(n>0){cd.textContent=n;beep(440,.08,"sine",.1)}else{clearInterval(counting);counting=false;cd.textContent="Go!";beep(880,.15,"sine",.12);
+    setTimeout(()=>cd.style.display="none",350);running=true;start=Date.now();timer=setInterval(tick,200);render();focusIn()}},rm?600:800)}
+function tick(){const el=(Date.now()-start)/1000;while(samples.length<Math.min(Math.floor(el),T))samples.push(stats(samples.length+1).wpm);
+  $("timer").innerHTML="<b>"+fmt(Math.max(0,Math.ceil(T-el)))+"</b> left";$("fill").style.width=Math.max(0,100-el/T*100)+"%";
   const s=stats(el);$("wpm").textContent=s.wpm;$("acc").textContent=s.acc;if(el>=T)finish()}
-function finish(){clearInterval(timer);done=true;const s=stats(T);$("wpm").textContent=s.wpm;$("acc").textContent=s.acc;$("fill").style.width="0%";render();
-  $("result").textContent="Time’s up! "+s.wpm+" wpm at "+s.acc+"% accuracy.";beep(330,.25,"triangle",.15);save(s)}
-
-function beep(f,d,type,vol){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+function finish(){clearInterval(timer);running=false;done=true;while(samples.length<T)samples.push(stats(samples.length+1).wpm);
+  const s=stats(T);last=s;$("wpm").textContent=s.wpm;$("acc").textContent=s.acc;$("fill").style.width="0%";render();showResults(s);save(s)}
+inp.oninput=()=>{if(!running){inp.value=typed;return}const v=inp.value;
+  if(v.length>typed.length){let miss=false;for(let i=typed.length;i<v.length;i++){keys++;if(v[i]!==target[i]){errs++;miss=true}}miss?beep(120,.18,"square",.12):beep(700+Math.random()*250,.05,"sine",.12)}
+  typed=v;if(target.length-typed.length<150)target+=" "+more(40);render()};
+textEl.onclick=()=>running?focusIn():begin();inp.onblur=()=>textEl.classList.remove("focus");
+$("startb").onclick=begin;$("restart").onclick=()=>{reset();textEl.focus()};$("again").onclick=()=>{reset();begin()};
+document.addEventListener("keydown",e=>{const tg=e.target;
+  if(e.key==="Escape"){e.preventDefault();reset();$("res").hidden=true;textEl.focus()}
+  else if(e.key==="Enter"&&!running&&!counting&&(tg===document.body||tg===inp||tg===textEl)){e.preventDefault();begin()}});
+function beep(f,d,type,vol){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
   g.gain.setValueAtTime(vol,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-const good=()=>beep(700+Math.random()*250,.05,"sine",.12);
-const bad=()=>beep(120,.18,"square",.12);
 
-function focusIn(){inp.focus();textEl.classList.add("focus")}
-textEl.onclick=focusIn;
-inp.onblur=()=>textEl.classList.remove("focus");
-inp.oninput=()=>{
-  if(done){inp.value=typed;return}
-  if(!start){start=Date.now();timer=setInterval(tick,200)}
-  const v=inp.value;
-  if(v.length>typed.length){const i=v.length-1;(v[i]===target[i]?good:bad)()}
-  typed=v;
-  if(target.length-typed.length<150)target+=" "+more(40);
-  render();
-};
-$("restart").onclick=()=>{reset();focusIn()};
-$("snd").onclick=()=>{sound=!sound;$("snd").textContent=sound?"🔊 Sound on":"🔇 Sound off";try{localStorage.setItem("snd",sound?"1":"0")}catch(e){}};
-$("snd").textContent=sound?"🔊 Sound on":"🔇 Sound off";
-// ---- Accounts: username + password (Supabase Auth underneath) ----
-const toEmail=u=>u.toLowerCase()+"@typing-test.app";
-let myName="",owner=false,owners=new Set();
-const st=t=>$("nst").textContent=t;
-async function authUI(){
-  const {data:{session}}=await sb.auth.getSession();myName="";
-  if(session){const {data}=await sb.from("profiles").select("username").eq("id",session.user.id).maybeSingle();myName=data?data.username:""}
-  $("authbox").style.display=myName?"none":"flex";$("userbox").style.display=myName?"flex":"none";$("who").textContent=myName;
-  loadOwner();
-}
-function creds(){const u=$("un").value.trim(),p=$("pw").value;
-  if(!/^[A-Za-z0-9_]{3,20}$/.test(u)){st("❌ Username: 3–20 letters, numbers or _");return null}
+// ---- results ----
+const levelName=()=>LEVELS.find(l=>l[0]===level)[1];
+const xLabel=x=>x?" + "+[x.includes("p")&&"punctuation",x.includes("n")&&"numbers",x.includes("h")&&"hard words"].filter(Boolean).join(", "):"";
+function showResults(s){$("res").hidden=false;$("rw").textContent=s.wpm;$("ra").textContent=s.acc+"%";$("rk").textContent=keys;$("re").textContent=errs;
+  $("rmode").textContent=durLabel(T)+" · "+levelName()+xLabel(extras());$("pbmsg").className="pb";$("pbmsg").textContent=myName?"Saving…":"Log in to save scores and track your personal best.";$("shn").textContent="";
+  const W=600,Hh=170,m=Math.max(10,...samples)*1.15,n=samples.length,pts=samples.map((v,i)=>[30+(n>1?i/(n-1):0)*(W-40),Hh-25-v/m*(Hh-40)]);
+  const line=pts.map(p=>p.map(Math.round).join(",")).join(" ");
+  $("chart").innerHTML='<svg viewBox="0 0 '+W+" "+Hh+'" role="img" aria-label="WPM during the test, ending at '+s.wpm+' WPM"><line x1="30" y1="'+(Hh-25)+'" x2="'+(W-10)+'" y2="'+(Hh-25)+'" stroke="var(--line)"/>'+
+    '<text x="0" y="20" fill="var(--mute)" font-size="12">'+Math.round(m)+'</text><text x="0" y="'+(Hh-25)+'" fill="var(--mute)" font-size="12">0</text><text x="'+(W-10)+'" y="'+(Hh-5)+'" text-anchor="end" fill="var(--mute)" font-size="12">'+fmt(T)+'</text><text x="30" y="'+(Hh-5)+'" fill="var(--mute)" font-size="12">WPM over time</text>'+
+    '<polyline points="'+line+'" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/></svg>';
+  $("res").scrollIntoView({behavior:rm?"auto":"smooth",block:"nearest"})}
+$("share").onclick=async()=>{if(!last)return;const t="I typed "+last.wpm+" WPM with "+last.acc+"% accuracy on a "+durLabel(T)+" "+levelName()+" typing test ⌨️ Can you beat me? "+location.href.split("#")[0];
+  if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else{try{await navigator.clipboard.writeText(t);$("shn").textContent="✅ Copied to clipboard"}catch(e){$("shn").textContent=t}}};
+
+// ---- accounts ----
+const toEmail=u=>u.toLowerCase()+"@typing-test.app",st=t=>$("nst").textContent=t;
+async function authUI(){const {data:{session}}=await sb.auth.getSession();myName="";uid=session?session.user.id:null;
+  if(uid){const {data}=await sb.from("profiles").select("username").eq("id",uid).maybeSingle();myName=data?data.username:""}
+  $("authbox").hidden=!!myName;$("userbox").hidden=!myName;$("who").textContent=myName;$("hist").hidden=!myName;loadOwner();loadPB();loadHist()}
+function creds(){const u=$("un").value.trim(),p=$("pw").value;if(!/^[A-Za-z0-9_]{3,20}$/.test(u)){st("❌ Username: 3–20 letters, numbers or _");return null}
   if(p.length<6){st("❌ Password must be at least 6 characters");return null}return{u,p}}
-$("signup").onclick=async()=>{const c=creds();if(!c)return;st("Creating account…");
-  const {data:ok}=await sb.rpc("username_available",{p_name:c.u});
+$("signup").onclick=async()=>{const c=creds();if(!c)return;st("Creating account…");const {data:ok}=await sb.rpc("username_available",{p_name:c.u});
   if(ok===false){st("❌ That username is taken or reserved");return}
   const {error}=await sb.auth.signUp({email:toEmail(c.u),password:c.p,options:{data:{username:c.u}}});
-  if(error){st("❌ "+(/registered/i.test(error.message)?"That username is taken":error.message));return}
-  st("✅ Account created");$("pw").value="";authUI()};
-$("login").onclick=async()=>{const c=creds();if(!c)return;st("Logging in…");
-  const {error}=await sb.auth.signInWithPassword({email:toEmail(c.u),password:c.p});
+  if(error){st("❌ "+(/registered/i.test(error.message)?"That username is taken":error.message));return}st("✅ Account created");$("pw").value="";authUI()};
+$("login").onclick=async()=>{const c=creds();if(!c)return;st("Logging in…");const {error}=await sb.auth.signInWithPassword({email:toEmail(c.u),password:c.p});
   if(error){st("❌ Wrong username or password");return}st("");$("pw").value="";authUI()};
+$("pw").onkeydown=e=>{if(e.key==="Enter"){e.stopPropagation();$("login").click()}};
 $("logout").onclick=async()=>{await sb.auth.signOut();st("Logged out");authUI()};
-$("pw").onkeydown=e=>{if(e.key==="Enter")$("login").click()};
 
-// ---- Owner perks (checked by the database, not the page) ----
-async function loadOwner(){
-  try{const {data}=await sb.rpc("owner_names");owners=new Set((data||[]).map(x=>String(x).toLowerCase()))}catch(e){}
-  try{const {data}=await sb.rpc("me_is_owner");owner=data===true}catch(e){owner=false}
-  $("admin").style.display=owner?"block":"none";loadLb();
-}
-async function adm(fn,body,ask){if(ask&&!confirm(ask))return;
-  const {data,error}=await sb.rpc(fn,body);$("ast").textContent=!error&&data==="ok"?"✅ Done":"❌ Not allowed";loadLb()}
+// ---- personal best, saving, history ----
+async function loadPB(){pb=null;if(!uid)return;const {data}=await sb.from("scores").select("wpm,acc").eq("user_id",uid).eq("duration",T).eq("level",level).eq("extras",extras()).order("wpm",{ascending:false}).order("acc",{ascending:false}).limit(1);pb=data&&data[0]||null}
+async function save(s){if(!myName)return;const m=$("pbmsg");
+  if(s.wpm<1||s.wpm>250){m.textContent="Score not saved (outside 1–250 WPM).";return}
+  const {data,error}=await sb.rpc("submit_score",{p_wpm:s.wpm,p_acc:s.acc,p_duration:T,p_level:level,p_extras:extras()});
+  if(error||data!=="ok"){m.textContent="❌ Couldn’t save your score.";return}
+  if(pb&&(s.wpm>pb.wpm||(s.wpm===pb.wpm&&s.acc>pb.acc))){m.textContent="🎉 New personal best! "+s.wpm+" WPM (previous "+pb.wpm+")";m.className="pb pop";[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.18,"triangle",.14),i*120))}
+  else if(!pb){m.textContent="🎯 First score in this mode, that’s your personal best!";m.className="pb pop"}
+  else m.textContent="Saved. Your personal best here: "+pb.wpm+" WPM, "+pb.acc+"%";
+  if(!pb||s.wpm>pb.wpm||(s.wpm===pb.wpm&&s.acc>pb.acc))pb={wpm:s.wpm,acc:s.acc};loadLb();loadHist()}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+async function loadHist(){if(!uid)return;const {data,error}=await sb.from("scores").select("created_at,duration,level,extras,wpm,acc").eq("user_id",uid).order("created_at",{ascending:false}).limit(25);
+  if(error){$("hl").textContent="Couldn’t load your history.";return}if(!data.length){$("hl").textContent="No tests yet. Finish one to start your history.";return}
+  $("hl").innerHTML='<table><tr><th>When</th><th>Test</th><th class="n">WPM</th><th class="n">Accuracy</th></tr>'+data.map(x=>{const d=new Date(x.created_at);
+    return"<tr><td>"+d.toLocaleDateString([], {day:"numeric",month:"short"})+" "+d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+"</td><td>"+durLabel(x.duration)+" · "+esc(x.level)+(x.extras?" · "+esc(x.extras.replace("p","✍️").replace("n","🔢").replace("h","🧠")):"")+'</td><td class="n">'+x.wpm+'</td><td class="n">'+x.acc+"%</td></tr>"}).join("")+"</table>"}
+
+// ---- leaderboard with filters ----
+function syncFilters(){const fd=$("fd"),list=TIMES.slice();if(!TIMES.find(t=>t[0]===T))list.push([T,durLabel(T)]);
+  fd.innerHTML=list.map(([v,l])=>'<option value="'+v+'">'+l+"</option>").join("");fd.value=T;$("fl").value=level;loadLb()}
+["fd","fl","fp"].forEach(id=>$(id).onchange=loadLb);
+function since(){const p=$("fp").value;if(p==="all")return null;const d=new Date();d.setHours(0,0,0,0);if(p==="week")d.setDate(d.getDate()-(d.getDay()+6)%7);return d.toISOString()}
+async function loadLb(){const d=+$("fd").value,lv=$("fl").value;$("lbt").textContent="Leaderboard · "+durLabel(d)+" · "+LEVELS.find(l=>l[0]===lv)[1]+" · "+$("fp").selectedOptions[0].text;
+  const {data,error}=await sb.rpc("leaderboard",{p_duration:d,p_level:lv,p_since:since()});
+  if(error){$("lb").textContent="Couldn’t load the leaderboard. Refresh to try again.";return}
+  if(!data.length){$("lb").textContent="No scores yet for this filter. Finish a standard test to take first place.";return}
+  const me=myName.toLowerCase();
+  $("lb").innerHTML='<table><tr><th>#</th><th>Typist</th><th class="n">WPM</th><th class="n">Accuracy</th></tr>'+data.map((x,i)=>{const lo=x.name.toLowerCase(),isO=owners.has(lo);
+    return'<tr class="'+(lo===me?"me":"")+'"><td>'+(["🥇","🥈","🥉"][i]||i+1)+"</td><td>"+(isO?'👑 <span class="own">'+esc(x.name)+'</span><span class="tag">Owner</span>':esc(x.name))+
+    (owner?'<button class="mini" data-a="del" data-id="'+(+x.id)+'" aria-label="Delete score">🗑</button>'+(isO?"":'<button class="mini" data-a="ban" data-n="'+esc(x.name)+'" aria-label="Ban player">🚫</button>'):"")+
+    '</td><td class="n">'+x.wpm+'</td><td class="n">'+x.acc+"%</td></tr>"}).join("")+"</table>"}
+
+// ---- owner ----
+async function loadOwner(){try{const {data}=await sb.rpc("owner_names");owners=new Set((data||[]).map(x=>String(x).toLowerCase()))}catch(e){}
+  try{const {data}=await sb.rpc("me_is_owner");owner=data===true}catch(e){owner=false}$("admin").style.display=owner?"grid":"none";loadLb()}
+async function adm(fn,body,ask){if(ask&&!confirm(ask))return;const {data,error}=await sb.rpc(fn,body);$("ast").textContent=!error&&data==="ok"?"✅ Done":"❌ Not allowed";loadLb()}
 $("aunban").onclick=()=>{const n=$("an").value.trim();if(n)adm("admin_ban",{p_name:n,p_ban:false})};
 $("afree").onclick=()=>{const n=$("an").value.trim();if(n)adm("admin_delete_account",{p_name:n},"Delete the account “"+n+"” and all its scores?")};
 $("lb").onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;
-  if(b.dataset.a==="del")adm("admin_delete_score",{p_id:+b.dataset.id},"Delete this score?");
-  else adm("admin_ban",{p_name:b.dataset.n,p_ban:true},"Ban “"+b.dataset.n+"”? All their scores will be removed.")};
+  if(b.dataset.a==="del")adm("admin_delete_score",{p_id:+b.dataset.id},"Delete this score?");else adm("admin_ban",{p_name:b.dataset.n,p_ban:true},"Ban “"+b.dataset.n+"”? Their scores will be removed.")};
 
-async function save(s){
-  if(!myName){$("result").textContent+=" Log in or sign up to save your score.";return}
-  if(s.wpm<1||s.wpm>250){$("result").textContent+=" Score not saved.";return}
-  const {data,error}=await sb.rpc("submit_score",{p_wpm:s.wpm,p_acc:s.acc,p_duration:T,p_level:level});
-  $("result").textContent+=!error&&data==="ok"?" Score saved. Press Restart to go again.":" Couldn’t save your score.";loadLb()}
-function esc(t){return String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")}
-async function loadLb(){
-  $("lbt").textContent="Leaderboard · "+TIMES.find(t=>t[0]===T)[1]+" · "+LEVELS.find(l=>l[0]===level)[1];
-  try{const {data:rows,error}=await sb.from("scores").select("id,name,wpm,acc").eq("duration",T).eq("level",level).order("wpm",{ascending:false}).order("acc",{ascending:false}).limit(200);
-    if(error)throw 0;const seen=new Set(),top=[];
-    for(const x of rows){const k=x.name.toLowerCase();if(seen.has(k))continue;seen.add(k);top.push(x);if(top.length===20)break}
-    if(!top.length){$("lb").textContent="No scores yet for this mode. Finish a test to take first place.";return}
-    const me=myName.toLowerCase();
-    let h='<table><tr><th>#</th><th>Typist</th><th class="n">WPM</th><th class="n">Accuracy</th></tr>';
-    top.forEach((x,i)=>{h+='<tr class="'+(x.name.toLowerCase()===me?"me":"")+'"><td>'+(i+1)+"</td><td>"+(owners.has(x.name.toLowerCase())?'👑 <span class="own">'+esc(x.name)+'</span><span class="tag">Owner</span>':esc(x.name))+(owner?'<button class="mini" data-a="del" data-id="'+(+x.id)+'" title="Delete score">🗑</button>'+(owners.has(x.name.toLowerCase())?'':'<button class="mini r" data-a="ban" data-n="'+esc(x.name)+'" title="Ban player">🚫</button>'):'')+'</td><td class="n">'+(+x.wpm|0)+'</td><td class="n">'+(+x.acc|0)+"%</td></tr>"});
-    $("lb").innerHTML=h+"</table>"}
-  catch(e){$("lb").textContent="Couldn’t load the leaderboard. Refresh to try again."}
-}
-reset();authUI();setInterval(loadLb,30000);
+reset();syncFilters();authUI();setInterval(loadLb,30000);
 </script>
 </body>
 </html>
