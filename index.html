@@ -7,27 +7,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF2F7;--panel:#fff;--ink:#1B2A4A;--mute:#6B7A99;--acc:#F2A900;--ok:#2E8B57;--bad:#D7263D;--line:#D5DDEA}
+:root{--bg:#EEF2F7;--panel:#fff;--ink:#1B2A4A;--mute:#6B7A99;--acc:#F2A900;--sand:#E8B04B;--ok:#2E8B57;--bad:#D7263D;--line:#D5DDEA}
 @media (prefers-color-scheme:dark){:root{--bg:#121826;--panel:#1A2235;--ink:#E6ECF5;--mute:#8C9AB5;--line:#2A3550;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif}
-main{max-width:860px;margin:0 auto;padding:2rem 1.25rem;display:grid;gap:1.5rem}
+main{max-width:900px;margin:0 auto;padding:2rem 1.25rem;display:grid;gap:1.25rem}
 h1{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;margin:0;letter-spacing:-.02em}
 h2{font-size:1.2rem;margin:0 0 .75rem}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.lbl{color:var(--mute);min-width:6.5rem}
+.opt{background:var(--panel);color:var(--ink);border:2px solid var(--line);font-weight:600}
+.opt.on{background:var(--acc);border-color:var(--acc);color:#1B2A4A}
+input.t{font:inherit;padding:.55rem .8rem;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);width:14rem}
+input.t:focus{outline:none;border-color:var(--acc)}
 .bar{display:flex;gap:1.5rem;align-items:baseline;flex-wrap:wrap;color:var(--mute)}
 .bar b{color:var(--ink);font-size:1.6rem}
 #timer b{color:var(--acc)}
-.name{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
-.name input{font:inherit;padding:.55rem .8rem;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);width:14rem}
-.name input:focus{outline:none;border-color:var(--acc)}
-#text{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(1.15rem,3vw,1.5rem);line-height:1.8;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:1.25rem 1.5rem;min-height:9em;cursor:text;color:var(--mute);word-break:break-word}
+.sand{display:flex;align-items:center;gap:.6rem}
+.tube{flex:1;height:18px;border-radius:9px;background:var(--panel);border:2px solid var(--line);overflow:hidden}
+#fill{height:100%;width:100%;background:repeating-linear-gradient(45deg,var(--sand) 0 6px,#D99A2B 6px 12px);transition:width .25s linear}
+.hg{font-size:1.4rem}
+#text{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(1.1rem,3vw,1.45rem);line-height:1.8;height:calc(1.8em*5 + 2.5rem);overflow:hidden;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:1.25rem 1.5rem;cursor:text;color:var(--mute);word-break:break-word;white-space:pre-wrap}
 #text.focus{border-color:var(--acc)}
 .c{color:var(--ok)}.w{color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent);border-radius:3px}
-.cur{border-left:2px solid var(--acc);margin-left:-2px;animation:b 1s steps(1) infinite}
-@keyframes b{50%{border-color:transparent}}
-@media (prefers-reduced-motion:reduce){.cur{animation:none}}
+.cur{border-left:2px solid var(--acc);margin-left:-2px}
 #inp{position:absolute;opacity:0;pointer-events:none}
-button{font:inherit;font-weight:600;background:var(--acc);color:#1B2A4A;border:0;border-radius:10px;padding:.65rem 1.2rem;cursor:pointer}
+button{font:inherit;font-weight:600;background:var(--acc);color:#1B2A4A;border:0;border-radius:10px;padding:.55rem 1.1rem;cursor:pointer}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .note{color:var(--mute);font-size:.95rem}
 section.lb{background:var(--panel);border-radius:14px;padding:1.25rem 1.5rem;border:1px solid var(--line)}
@@ -36,68 +41,158 @@ td,th{padding:.5rem .25rem;text-align:left;border-bottom:1px solid var(--line)}
 th{color:var(--mute);font-weight:400;font-size:.9rem}
 td.n,th.n{text-align:right}td.n{font-family:"IBM Plex Mono",monospace}
 tr.me td{color:var(--acc);font-weight:600}
+.own{background:linear-gradient(90deg,#F2A900,#FF6B6B,#B25BFF);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.tag{font-size:.7rem;background:var(--acc);color:#1B2A4A;border-radius:6px;padding:.1rem .4rem;margin-left:.4rem;font-weight:700}
+.mini{padding:.15rem .45rem;font-size:.8rem;margin-left:.3rem;background:var(--line);color:var(--ink)}
+.mini.r{background:var(--bad);color:#fff}
+#admin{display:none;border:2px dashed var(--acc)}
 </style>
 </head>
 <body>
 <main>
 <h1>How fast do you type?</h1>
-<div class="name"><label for="nick">Your nickname</label><input id="nick" maxlength="20" placeholder="e.g. Krish"></div>
-<div class="bar"><span id="timer"><b>30</b> s left</span><span><b id="wpm">0</b> wpm</span><span><b id="acc">100</b>% accuracy</span><button id="restart">Restart</button></div>
+<div class="row" id="authbox"><input class="t" id="un" maxlength="20" placeholder="Username" autocomplete="username"><input class="t" id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"><button id="login">Log in</button><button class="opt" id="signup">Sign up</button></div>
+<div class="row" id="userbox" style="display:none"><span>Logged in as <b id="who"></b></span><button class="opt" id="logout">Log out</button></div>
+<div class="row"><button class="opt" id="snd">🔊 Sound on</button><span id="nst" class="note"></span></div>
+<div class="row" id="times"><span class="lbl">Time</span></div>
+<div class="row" id="levels"><span class="lbl">Difficulty</span></div>
+<div class="bar"><span id="timer"><b>0:30</b> left</span><span><b id="wpm">0</b> wpm</span><span><b id="acc">100</b>% accuracy</span><button id="restart">Restart</button></div>
+<div class="sand"><span class="hg" aria-hidden="true">⏳</span><div class="tube"><div id="fill"></div></div></div>
 <div id="text" tabindex="0" aria-label="Typing passage. Click and start typing."></div>
 <input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-hidden="true">
-<div id="result" class="note">Enter a nickname, click the passage and start typing. The timer starts on your first key.</div>
-<section class="lb"><h2>Leaderboard</h2><div id="lb" class="note">Loading scores…</div></section>
+<div id="result" class="note"></div>
+<section class="lb"><h2 id="lbt">Leaderboard</h2><div id="lb" class="note">Loading scores…</div></section>
+<section class="lb" id="admin"><h2>🛠️ Owner panel</h2><div class="row"><input class="t" id="an" maxlength="20" placeholder="Nickname"><button class="opt" id="aunban">Unban</button><button class="opt" id="afree">Delete account</button></div>
+<p class="note" id="ast">On the leaderboard, 🗑 deletes that score and 🚫 bans the player (and removes all their scores).</p></section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-// ---- Supabase settings ----
 const SB_URL="https://chnfryfbvlepocmzrnev.supabase.co";
 const SB_KEY="sb_publishable_Nx-pdxt_eBvERpFhh-eA0g_NASFCGnW";
-const H={apikey:SB_KEY,"Content-Type":"application/json"};
+const sb=supabase.createClient(SB_URL,SB_KEY);
 
-const WORDS="the be to of and a in that have it for not on with he as you do at this but his by from they we say her she or an will my one all would there their what so up out if about who get which go me when make can like time no just him know take people into year your good some could them see other than then now look only come its over think also back after use two how our work first well way even new want because any these give day most us".split(" ");
-const T=30;let target="",typed="",start=0,timer=null,done=false;
-const $=id=>document.getElementById(id),textEl=$("text"),inp=$("inp"),nick=$("nick");
-try{nick.value=localStorage.getItem("nick")||""}catch(e){}
-nick.oninput=()=>{try{localStorage.setItem("nick",nick.value.trim())}catch(e){}};
-nick.onkeydown=e=>{if(e.key==="Enter")focusIn()};
+const EASY="the be to of and a in that have it for not on with he as you do at this but his by from they we say her she or an will my one all would there their what so up out if about who get which go me when make can like time no just him know take people into year your good some could them see other than then now look only come its over think also back after use two how our work first well way even new want because any these give day most us".split(" ");
+const NORMAL="about against already although animal answer because before between building business certain change children company country different during early enough example family father follow friend government group however important interest language learning little market minute morning mother number office often person picture problem question quickly remember results science second should simple student system teacher through together toward travel understand village weather window without wonderful yesterday".split(" ");
+const SYM="!@#$%^&*()-_=+[]{};:'\",.<>/?";
+const TIMES=[[30,"30 sec"],[60,"1 min"],[120,"2 min"],[300,"5 min"],[600,"10 min"]];
+const LEVELS=[["easy","Easy"],["normal","Normal"],["hard","Hard"]];
+const r=a=>a[Math.random()*a.length|0];
+const cap=w=>w[0].toUpperCase()+w.slice(1);
 
-function gen(){let a=[];for(let i=0;i<60;i++)a.push(WORDS[Math.random()*WORDS.length|0]);return a.join(" ")}
-function reset(){clearInterval(timer);target=gen();typed="";start=0;done=false;$("timer").innerHTML="<b>"+T+"</b> s left";$("wpm").textContent=0;$("acc").textContent=100;$("result").textContent="Click the passage and start typing. The timer starts on your first key.";render();inp.value=""}
-function render(){let h="";for(let i=0;i<target.length;i++){let cls=i<typed.length?(typed[i]===target[i]?"c":"w"):"";if(i===typed.length&&!done)cls+=" cur";h+=cls?'<span class="'+cls+'">'+target[i]+"</span>":target[i]}textEl.innerHTML=h}
+let T=30,level="easy",target="",typed="",start=0,timer=null,done=false,sound=true,ac=null;
+const $=id=>document.getElementById(id),textEl=$("text"),inp=$("inp");
+try{sound=localStorage.getItem("snd")!=="0"}catch(e){}
+
+function word(){
+  if(level==="easy")return r(EASY);
+  if(level==="normal"){let w=r(Math.random()<.5?EASY:NORMAL);if(Math.random()<.2)w=cap(w);if(Math.random()<.15)w+=r([",",".","?","!"]);return w}
+  const p=Math.random();
+  if(p<.2)return String(Math.random()*10000|0);
+  if(p<.35){let s="";for(let i=0;i<2+(Math.random()*3|0);i++)s+=r(SYM);return s}
+  let w=r(NORMAL.concat(EASY));
+  if(Math.random()<.35)w=cap(w);
+  if(Math.random()<.3)w=r(["(","[","\"","#","@","$"])+w;
+  if(Math.random()<.4)w+=r([",",".",";",":","!","?",")","%","]","\"","123".slice(0,1+(Math.random()*3|0))]);
+  return w;
+}
+function more(n){let a=[];for(let i=0;i<n;i++)a.push(word());return a.join(" ")}
+
+function buttons(box,list,cur,fn){
+  list.forEach(([v,l])=>{const b=document.createElement("button");b.className="opt"+(v===cur?" on":"");b.textContent=l;
+    b.onclick=()=>{[...box.querySelectorAll("button")].forEach(x=>x.classList.remove("on"));b.classList.add("on");fn(v);reset();loadLb();focusIn()};box.appendChild(b)});
+}
+buttons($("times"),TIMES,T,v=>T=v);
+buttons($("levels"),LEVELS,level,v=>level=v);
+
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function reset(){clearInterval(timer);target=more(80);typed="";start=0;done=false;$("timer").innerHTML="<b>"+fmt(T)+"</b> left";$("fill").style.width="100%";$("wpm").textContent=0;$("acc").textContent=100;
+  $("result").textContent="Pick a time and difficulty, click the passage and start typing. The timer starts on your first key.";inp.value="";render()}
+function render(){let h="";for(let i=0;i<target.length;i++){const ch=target[i].replace("&","&amp;").replace("<","&lt;");let cls=i<typed.length?(typed[i]===target[i]?"c":"w"):"";if(i===typed.length&&!done)cls+=" cur";h+=cls?'<span class="'+cls.trim()+'">'+ch+"</span>":ch}
+  textEl.innerHTML=h;const c=textEl.querySelector(".cur");if(c)textEl.scrollTop=Math.max(0,c.offsetTop-textEl.offsetTop-textEl.clientHeight/3)}
 function stats(el){let ok=0;for(let i=0;i<typed.length;i++)if(typed[i]===target[i])ok++;return{wpm:el>0?Math.round(ok/5/(el/60)):0,acc:typed.length?Math.round(ok/typed.length*100):100}}
-function tick(){const el=(Date.now()-start)/1000,left=Math.max(0,T-Math.floor(el));$("timer").innerHTML="<b>"+left+"</b> s left";const s=stats(el);$("wpm").textContent=s.wpm;$("acc").textContent=s.acc;if(left<=0)finish()}
-function finish(){clearInterval(timer);done=true;const el=Math.min(T,(Date.now()-start)/1000);const s=stats(el);$("wpm").textContent=s.wpm;$("acc").textContent=s.acc;render();$("result").textContent="Done: "+s.wpm+" wpm at "+s.acc+"% accuracy.";save(s)}
+function tick(){const el=(Date.now()-start)/1000,left=Math.max(0,Math.ceil(T-el));$("timer").innerHTML="<b>"+fmt(left)+"</b> left";$("fill").style.width=Math.max(0,100-el/T*100)+"%";
+  const s=stats(el);$("wpm").textContent=s.wpm;$("acc").textContent=s.acc;if(el>=T)finish()}
+function finish(){clearInterval(timer);done=true;const s=stats(T);$("wpm").textContent=s.wpm;$("acc").textContent=s.acc;$("fill").style.width="0%";render();
+  $("result").textContent="Time’s up! "+s.wpm+" wpm at "+s.acc+"% accuracy.";beep(330,.25,"triangle",.15);save(s)}
+
+function beep(f,d,type,vol){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(vol,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const good=()=>beep(700+Math.random()*250,.05,"sine",.12);
+const bad=()=>beep(120,.18,"square",.12);
+
 function focusIn(){inp.focus();textEl.classList.add("focus")}
 textEl.onclick=focusIn;
 inp.onblur=()=>textEl.classList.remove("focus");
-inp.oninput=()=>{if(done){inp.value=typed;return}if(!start){start=Date.now();timer=setInterval(tick,250)}typed=inp.value.slice(0,target.length);render();if(typed.length>=target.length)finish()};
+inp.oninput=()=>{
+  if(done){inp.value=typed;return}
+  if(!start){start=Date.now();timer=setInterval(tick,200)}
+  const v=inp.value;
+  if(v.length>typed.length){const i=v.length-1;(v[i]===target[i]?good:bad)()}
+  typed=v;
+  if(target.length-typed.length<150)target+=" "+more(40);
+  render();
+};
 $("restart").onclick=()=>{reset();focusIn()};
+$("snd").onclick=()=>{sound=!sound;$("snd").textContent=sound?"🔊 Sound on":"🔇 Sound off";try{localStorage.setItem("snd",sound?"1":"0")}catch(e){}};
+$("snd").textContent=sound?"🔊 Sound on":"🔇 Sound off";
+// ---- Accounts: username + password (Supabase Auth underneath) ----
+const toEmail=u=>u.toLowerCase()+"@typing-test.app";
+let myName="",owner=false,owners=new Set();
+const st=t=>$("nst").textContent=t;
+async function authUI(){
+  const {data:{session}}=await sb.auth.getSession();myName="";
+  if(session){const {data}=await sb.from("profiles").select("username").eq("id",session.user.id).maybeSingle();myName=data?data.username:""}
+  $("authbox").style.display=myName?"none":"flex";$("userbox").style.display=myName?"flex":"none";$("who").textContent=myName;
+  loadOwner();
+}
+function creds(){const u=$("un").value.trim(),p=$("pw").value;
+  if(!/^[A-Za-z0-9_]{3,20}$/.test(u)){st("❌ Username: 3–20 letters, numbers or _");return null}
+  if(p.length<6){st("❌ Password must be at least 6 characters");return null}return{u,p}}
+$("signup").onclick=async()=>{const c=creds();if(!c)return;st("Creating account…");
+  const {data:ok}=await sb.rpc("username_available",{p_name:c.u});
+  if(ok===false){st("❌ That username is taken or reserved");return}
+  const {error}=await sb.auth.signUp({email:toEmail(c.u),password:c.p,options:{data:{username:c.u}}});
+  if(error){st("❌ "+(/registered/i.test(error.message)?"That username is taken":error.message));return}
+  st("✅ Account created");$("pw").value="";authUI()};
+$("login").onclick=async()=>{const c=creds();if(!c)return;st("Logging in…");
+  const {error}=await sb.auth.signInWithPassword({email:toEmail(c.u),password:c.p});
+  if(error){st("❌ Wrong username or password");return}st("");$("pw").value="";authUI()};
+$("logout").onclick=async()=>{await sb.auth.signOut();st("Logged out");authUI()};
+$("pw").onkeydown=e=>{if(e.key==="Enter")$("login").click()};
+
+// ---- Owner perks (checked by the database, not the page) ----
+async function loadOwner(){
+  try{const {data}=await sb.rpc("owner_names");owners=new Set((data||[]).map(x=>String(x).toLowerCase()))}catch(e){}
+  try{const {data}=await sb.rpc("me_is_owner");owner=data===true}catch(e){owner=false}
+  $("admin").style.display=owner?"block":"none";loadLb();
+}
+async function adm(fn,body,ask){if(ask&&!confirm(ask))return;
+  const {data,error}=await sb.rpc(fn,body);$("ast").textContent=!error&&data==="ok"?"✅ Done":"❌ Not allowed";loadLb()}
+$("aunban").onclick=()=>{const n=$("an").value.trim();if(n)adm("admin_ban",{p_name:n,p_ban:false})};
+$("afree").onclick=()=>{const n=$("an").value.trim();if(n)adm("admin_delete_account",{p_name:n},"Delete the account “"+n+"” and all its scores?")};
+$("lb").onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;
+  if(b.dataset.a==="del")adm("admin_delete_score",{p_id:+b.dataset.id},"Delete this score?");
+  else adm("admin_ban",{p_name:b.dataset.n,p_ban:true},"Ban “"+b.dataset.n+"”? All their scores will be removed.")};
 
 async function save(s){
-  const name=nick.value.trim().slice(0,20);
-  if(!name){$("result").textContent+=" Add a nickname above to save your score.";return}
+  if(!myName){$("result").textContent+=" Log in or sign up to save your score.";return}
   if(s.wpm<1||s.wpm>250){$("result").textContent+=" Score not saved.";return}
-  try{
-    const r=await fetch(SB_URL+"/rest/v1/scores",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({name,wpm:s.wpm,acc:s.acc})});
-    if(!r.ok)throw 0;
-    $("result").textContent+=" Score saved. Press Restart to go again.";loadLb();
-  }catch(e){$("result").textContent+=" Couldn't save your score. Check your connection."}
-}
+  const {data,error}=await sb.rpc("submit_score",{p_wpm:s.wpm,p_acc:s.acc,p_duration:T,p_level:level});
+  $("result").textContent+=!error&&data==="ok"?" Score saved. Press Restart to go again.":" Couldn’t save your score.";loadLb()}
 function esc(t){return String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")}
 async function loadLb(){
-  try{
-    const r=await fetch(SB_URL+"/rest/v1/scores?select=name,wpm,acc&order=wpm.desc,acc.desc&limit=200",{headers:H});
-    if(!r.ok)throw 0;
-    const rows=await r.json(),seen=new Set(),top=[];
+  $("lbt").textContent="Leaderboard · "+TIMES.find(t=>t[0]===T)[1]+" · "+LEVELS.find(l=>l[0]===level)[1];
+  try{const {data:rows,error}=await sb.from("scores").select("id,name,wpm,acc").eq("duration",T).eq("level",level).order("wpm",{ascending:false}).order("acc",{ascending:false}).limit(200);
+    if(error)throw 0;const seen=new Set(),top=[];
     for(const x of rows){const k=x.name.toLowerCase();if(seen.has(k))continue;seen.add(k);top.push(x);if(top.length===20)break}
-    if(!top.length){$("lb").textContent="No scores yet. Finish a test to take first place.";return}
-    const me=nick.value.trim().toLowerCase();
+    if(!top.length){$("lb").textContent="No scores yet for this mode. Finish a test to take first place.";return}
+    const me=myName.toLowerCase();
     let h='<table><tr><th>#</th><th>Typist</th><th class="n">WPM</th><th class="n">Accuracy</th></tr>';
-    top.forEach((x,i)=>{h+='<tr class="'+(x.name.toLowerCase()===me?"me":"")+'"><td>'+(i+1)+"</td><td>"+esc(x.name)+'</td><td class="n">'+(+x.wpm|0)+'</td><td class="n">'+(+x.acc|0)+"%</td></tr>"});
-    $("lb").innerHTML=h+"</table>";
-  }catch(e){$("lb").textContent="Couldn't load the leaderboard. Refresh to try again."}
+    top.forEach((x,i)=>{h+='<tr class="'+(x.name.toLowerCase()===me?"me":"")+'"><td>'+(i+1)+"</td><td>"+(owners.has(x.name.toLowerCase())?'👑 <span class="own">'+esc(x.name)+'</span><span class="tag">Owner</span>':esc(x.name))+(owner?'<button class="mini" data-a="del" data-id="'+(+x.id)+'" title="Delete score">🗑</button>'+(owners.has(x.name.toLowerCase())?'':'<button class="mini r" data-a="ban" data-n="'+esc(x.name)+'" title="Ban player">🚫</button>'):'')+'</td><td class="n">'+(+x.wpm|0)+'</td><td class="n">'+(+x.acc|0)+"%</td></tr>"});
+    $("lb").innerHTML=h+"</table>"}
+  catch(e){$("lb").textContent="Couldn’t load the leaderboard. Refresh to try again."}
 }
-reset();loadLb();setInterval(loadLb,30000);
+reset();authUI();setInterval(loadLb,30000);
 </script>
 </body>
 </html>
