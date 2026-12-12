@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Typing Speed Test</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@400;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#EEF2F7;--panel:#fff;--ink:#1B2A4A;--mute:#5F6E8C;--acc:#F2A900;--on:#1B2A4A;--ok:#2E8B57;--bad:#D7263D;--line:#D5DDEA}
 @media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#121826;--panel:#1A2235;--ink:#E6ECF5;--mute:#8C9AB5;--line:#2A3550;color-scheme:dark}}
@@ -13,6 +13,13 @@
 [data-theme=ocean]{--bg:#0B2733;--panel:#103746;--ink:#E3F4F8;--mute:#8DB5C2;--acc:#3CC8C8;--on:#0B2733;--ok:#7BE0A0;--bad:#FF7A7A;--line:#1E4E5F;color-scheme:dark}
 [data-theme=neon]{--bg:#0D0D12;--panel:#17171F;--ink:#F2F2F7;--mute:#9A9AB0;--acc:#B8FF3C;--on:#0D0D12;--ok:#3CF2FF;--bad:#FF3C8A;--line:#2A2A38;color-scheme:dark}
 [data-theme=sakura]{--bg:#FFF1F4;--panel:#fff;--ink:#4A2030;--mute:#8E5E6E;--acc:#E85D8A;--on:#fff;--ok:#2E8B57;--bad:#C2185B;--line:#F3D3DC}
+[data-theme=forest]{--bg:#0F1F17;--panel:#16301F;--ink:#E4F2E6;--mute:#8FB59A;--acc:#6FCF7F;--on:#0F1F17;--ok:#B5F0A0;--bad:#FF8A7A;--line:#25492F;color-scheme:dark}
+[data-theme=sunset]{--bg:#2A1320;--panel:#3A1B2C;--ink:#FFE9DC;--mute:#D6A596;--acc:#FF8A4C;--on:#2A1320;--ok:#FFD166;--bad:#FF5C7A;--line:#5A2A3F;color-scheme:dark}
+[data-theme=lavender]{--bg:#F3EEFB;--panel:#fff;--ink:#2E2350;--mute:#6F5F9A;--acc:#8B5CF6;--on:#fff;--ok:#2E8B57;--bad:#D7263D;--line:#DDD2F3}
+[data-theme=mocha]{--bg:#1E1712;--panel:#2A211A;--ink:#F1E6DA;--mute:#B59E8A;--acc:#D9A066;--on:#1E1712;--ok:#9BD08A;--bad:#FF7A6B;--line:#43352A;color-scheme:dark}
+[data-theme=midnight]{--bg:#000;--panel:#0B0B10;--ink:#EDEDED;--mute:#8A8A99;--acc:#7C9CFF;--on:#000;--ok:#6EE7B7;--bad:#FF6B81;--line:#22222B;color-scheme:dark}
+[data-theme=mint]{--bg:#E9F8F2;--panel:#fff;--ink:#12372A;--mute:#4F7A68;--acc:#14B87F;--on:#fff;--ok:#1E8E5A;--bad:#D7263D;--line:#C6EBDD}
+[data-theme=hacker]{--bg:#020A04;--panel:#06140A;--ink:#B6F7C1;--mute:#5FA66D;--acc:#2BFF6B;--on:#020A04;--ok:#2BFF6B;--bad:#FF4D4D;--line:#0F3A1A;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif}
 main{max-width:900px;margin:0 auto;padding:1.5rem 1rem 3rem;display:grid;gap:1rem}
@@ -34,7 +41,7 @@ label.ck{display:flex;gap:.35rem;align-items:center;cursor:pointer}
 .tube{height:14px;border-radius:7px;background:var(--bg);border:2px solid var(--line);overflow:hidden}
 #fill{height:100%;width:100%;background:repeating-linear-gradient(45deg,#E8B04B 0 6px,#D99A2B 6px 12px);transition:width .25s linear}
 .wrap{position:relative}
-#text{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(1.05rem,3vw,1.4rem);line-height:1.8;height:calc(1.8em*4 + 2rem);overflow:hidden;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:1rem 1.25rem;cursor:text;color:var(--mute);word-break:break-word;white-space:pre-wrap}
+#text{font-family:var(--tf,"IBM Plex Mono",ui-monospace,monospace);font-size:calc(clamp(1.05rem,3vw,1.4rem)*var(--ts,1));line-height:1.8;height:calc(1.8em*4 + 2rem);overflow:hidden;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:1rem 1.25rem;cursor:text;color:var(--mute);word-break:break-word;white-space:pre-wrap}
 #text.focus{border-color:var(--acc)}
 .c{color:var(--ok)}.w{color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent);border-radius:3px}
 .cur{border-left:2px solid var(--acc);margin-left:-2px}
@@ -57,7 +64,16 @@ tr.me td{color:var(--acc);font-weight:700}
 .mini{min-height:30px;padding:.1rem .45rem;font-size:.8rem;margin-left:.3rem;background:var(--line);border-color:var(--line);color:var(--ink)}
 #admin{display:none;border:2px dashed var(--acc)}
 .av{border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:.35rem}.ttl{font-size:.7rem;color:var(--mute);margin-left:.4rem}
-.les{text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:400}.les[disabled]{opacity:.4;cursor:not-allowed}.em{font-size:1.4rem;padding:.1rem .5rem}
+#lgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.les{text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:400;min-width:0;overflow:hidden;overflow-wrap:anywhere;line-height:1.4;padding:.7rem .8rem;display:flex;flex-direction:column;gap:.2rem}
+.les b{display:block;font-size:1rem;font-weight:600}.les .note{font-size:.82rem}.les[disabled]{opacity:.4;cursor:not-allowed}.em{font-size:1.4rem;padding:.1rem .5rem}
+.gh{border-bottom:3px solid #b07cff}
+body.cb .cur{border-left:0;margin-left:0;background:color-mix(in srgb,var(--acc) 45%,transparent)}body.cu .cur{border-left:0;margin-left:0;border-bottom:3px solid var(--acc)}
+#kb{display:grid;gap:.3rem;user-select:none}.kr{display:flex;gap:.3rem;justify-content:center}
+.k{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:.85rem;min-width:2.1rem;height:2.1rem;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;color:var(--mute)}
+.k.sh{min-width:3.2rem}.k.sp{min-width:14rem}.k.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+@media (max-width:760px){#kb{display:none}}
+details.card summary{cursor:pointer;font-weight:600}
 .vh,[hidden]{display:none!important}
 .nav{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);padding:.5rem 1rem}
 .nav-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:.5rem;justify-content:space-between;position:relative}
@@ -79,25 +95,30 @@ body.rm *{animation:none!important;transition:none!important}
 </head>
 <body>
 <nav class="nav" aria-label="Main"><div class="nav-in"><a class="brand" href="#test">⌨️ Typing Test</a><button class="opt" id="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false">☰</button>
-<div id="menu"><a href="#test" data-go="test">Test</a><a href="#daily" data-go="daily">📅 Daily</a><a href="#lessons" data-go="lessons">📚 Lessons</a><a href="#speak" data-go="speak">🎤 Speak</a><a href="#board" data-go="board">🏆 Leaderboard</a><a href="#profile" data-go="profile">👤 Profile</a><a href="#admin" data-go="admin" id="nadmin" hidden>🛠️ Admin</a>
-<span class="nav-set"><select id="theme" aria-label="Theme"><option value="">Auto theme</option><option value="light">Light</option><option value="dark">Dark</option><option value="ocean">Ocean</option><option value="neon">Neon</option><option value="sakura">Sakura</option></select><button class="opt" id="snd"></button><button class="opt" id="mot"></button></span></div></div></nav>
+<div id="menu"><a href="#test" data-go="test">Test</a><a href="#daily" data-go="daily">📅 Daily</a><a href="#lessons" data-go="lessons">📚 Lessons</a><a href="#speak" data-go="speak">🎤 Speak</a><a href="#game" data-go="game">🎮 Game</a><a href="#board" data-go="board">🏆 Leaderboard</a><a href="#profile" data-go="profile">👤 Profile</a><a href="#admin" data-go="admin" id="nadmin" hidden>🛠️ Admin</a>
+<span class="nav-set"><select id="theme" aria-label="Theme"><option value="">Auto theme</option><option value="light">Light</option><option value="dark">Dark</option><option value="ocean">Ocean</option><option value="neon">Neon</option><option value="sakura">Sakura</option><option value="forest">Forest</option><option value="sunset">Sunset</option><option value="lavender">Lavender</option><option value="mocha">Mocha</option><option value="midnight">Midnight (black)</option><option value="mint">Mint</option><option value="hacker">Hacker</option></select><button class="opt" id="snd"></button><button class="opt" id="mot"></button></span></div></div></nav>
 <main>
 
 <section class="card"><div class="row" id="authbox"><input class="t" id="un" maxlength="20" placeholder="Username" autocomplete="username"><input class="t" id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"><button id="login">Log in</button><button class="opt" id="signup">Sign up</button></div>
-<div class="row" id="userbox" hidden><span>Logged in as <b id="who"></b></span><button class="opt" id="logout">Log out</button></div>
+<div class="row" id="userbox" hidden><span>Logged in as <b id="who"></b></span><span id="streak" class="note"></span><button class="opt" id="logout">Log out</button></div>
 <span id="nst" class="note"></span></section>
 
 <section class="card" data-v="test">
 <div class="row" id="times"><span class="lbl">Time</span></div>
 <div class="row"><span class="lbl">Custom</span><input class="t" id="ctime" style="width:8rem" placeholder="3 or 1:30"><button class="opt" id="cset">Set</button><span class="note" id="cnote">15 sec to 60 min</span></div>
 <div class="row" id="levels"><span class="lbl">Difficulty</span></div>
-<div class="row"><span class="lbl">Practice extras</span><label class="ck"><input type="checkbox" id="xp"> Punctuation</label><label class="ck"><input type="checkbox" id="xn"> Numbers</label><label class="ck"><input type="checkbox" id="xh"> Hard words</label></div>
+<div class="row"><span class="lbl">Practice extras</span><label class="ck"><input type="checkbox" id="xp"> Punctuation</label><label class="ck"><input type="checkbox" id="xn"> Numbers</label><label class="ck"><input type="checkbox" id="xh"> Hard words</label><label class="ck"><input type="checkbox" id="xq"> Quotes</label></div>
+<div class="row"><span class="lbl">Race against</span><select id="race" aria-label="Race against"><option value="off">Nobody</option><option value="ghost">👻 My personal best</option><option value="30">🤖 Bot · 30 WPM</option><option value="50">🤖 Bot · 50 WPM</option><option value="80">🤖 Bot · 80 WPM</option><option value="100">🤖 Bot · 100 WPM</option></select><span class="note">A purple underline runs along the text at that pace.</span></div>
 <span class="note">Tests with practice extras go to your history and personal bests, not the public leaderboard.</span>
 </section>
 
 <section class="card" id="chbox" data-v="test" hidden></section>
 <section class="card" data-v="lessons"><h2>📚 Typing lessons</h2><p class="note" id="lnote"></p><div class="grid" id="lgrid"></div></section>
 <section class="card" data-v="lessons"><h2>🎯 Weak-key practice</h2><div id="wk" class="note"></div></section>
+<section class="card" data-v="game"><h2>🎮 Falling words</h2><p class="note">Type each word before it reaches the bottom. You have 3 lives, and the words speed up as you score.</p>
+<div class="row"><b>Score <span id="gs">0</span></b><b>Lives <span id="gl">❤️❤️❤️</span></b><span class="note">Best: <span id="gb">0</span></span></div>
+<div id="gf" style="position:relative;height:320px;overflow:hidden;background:var(--bg);border:2px solid var(--line);border-radius:12px"><div id="gover" hidden style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:1.5rem;font-weight:800;background:color-mix(in srgb,var(--panel) 85%,transparent);z-index:2">Press Start</div></div>
+<div class="row"><input class="t" id="gin" placeholder="Type the words here" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type falling words"><button id="gstart">Start / Restart</button></div></section>
 <section class="card" data-v="speak"><h2>🎤 Speaking practice</h2><p class="note">Listen, then read the sentence aloud. Your browser’s speech recognition checks which words it heard (best in Chrome, Edge or Safari; needs microphone permission).</p>
 <div class="row" id="spd"><span class="lbl">Difficulty</span></div>
 <div class="row"><select id="splang" aria-label="Accent"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="en-IN">English (India)</option></select></div>
@@ -107,18 +128,24 @@ body.rm *{animation:none!important;transition:none!important}
 <div class="bar"><span id="timer"><b>0:30</b> left</span><span><b id="wpm">0</b> wpm</span><span><b id="acc">100</b>% accuracy</span></div>
 <div class="tube" aria-hidden="true"><div id="fill"></div></div>
 <div class="wrap"><div id="text" tabindex="0" aria-label="Typing passage"></div><div id="cd" aria-live="assertive"></div></div>
+<div id="kb" aria-hidden="true"></div>
 <input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type here">
-<div class="row"><button id="startb">Start test</button><button class="opt" id="restart">Restart</button><span class="note"><kbd>Enter</kbd> start · <kbd>Esc</kbd> restart · <kbd>Tab</kbd> move between options</span></div>
+<div class="row"><button id="startb">Start test</button><button class="opt" id="restart">Restart</button><button class="opt" id="kbt">⌨️ Keyboard</button><span class="note"><kbd>Enter</kbd> start · <kbd>Esc</kbd> restart · <kbd>Tab</kbd> move between options</span></div>
 </section>
 
 <section class="card" id="res" data-v="test daily lessons" hidden aria-live="polite"><h2>Results</h2>
-<div id="pbmsg" class="pb"></div>
+<div id="pbmsg" class="pb"></div><div id="racemsg" class="pb" hidden></div>
 <div class="grid"><div><span class="note">WPM</span><b id="rw"></b></div><div><span class="note">Accuracy</span><b id="ra"></b></div><div><span class="note">Keystrokes</span><b id="rk"></b></div><div><span class="note">Mistakes</span><b id="re"></b></div></div>
 <div id="chart"></div><span class="note" id="rmode"></span>
 <div class="row"><button id="share">📤 Share result</button><button class="opt" id="chal">⚔️ Challenge a friend</button><button id="nextl" hidden>Next lesson ▶</button><button class="opt" id="again">Try again</button><span class="note" id="shn"></span></div></section>
 
 <section class="card" data-v="daily"><h2>Today’s leaderboard</h2><div id="dlb" class="tw note">Loading…</div></section>
-<section class="card" data-v="board"><h2 id="lbt">Leaderboard</h2><div id="champ" class="pb"></div>
+<details class="card" data-v="test" id="cust"><summary>🎨 Customize colors, font and caret</summary>
+<div class="row"><span class="lbl">Accent color</span><input type="color" id="cacc" value="#f2a900" aria-label="Accent color"><button class="opt" id="cres">Reset all</button></div>
+<div class="row"><span class="lbl">Typing font</span><select id="cfont"><option value="">IBM Plex Mono (default)</option><option value="Sora, sans-serif">Sora (modern)</option><option value="Lora, serif">Lora (serif)</option><option value="'Atkinson Hyperlegible', sans-serif">Atkinson (easy to read)</option><option value="'Courier New', monospace">Courier</option></select></div>
+<div class="row"><span class="lbl">Text size</span><select id="csize"><option value="0.85">Small</option><option value="1">Medium</option><option value="1.25">Large</option><option value="1.5">Extra large</option></select></div>
+<div class="row"><span class="lbl">Caret style</span><select id="ccar"><option value="">Line</option><option value="cb">Block</option><option value="cu">Underline</option></select></div></details>
+<section class="card" data-v="test board"><h2 id="lbt">Leaderboard</h2><div id="champ" class="pb"></div>
 <div class="row"><select id="fd" aria-label="Duration"></select><select id="fl" aria-label="Difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select><select id="fp" aria-label="Time period"><option value="all">All time</option><option value="week">This week</option><option value="today">Today</option></select></div>
 <div id="lb" class="tw note">Loading…</div></section>
 
@@ -140,7 +167,7 @@ const TIMES=[[30,"30 sec"],[60,"1 min"],[120,"2 min"],[300,"5 min"],[600,"10 min
 const LEVELS=[["easy","Easy"],["normal","Normal"],["hard","Hard"]];
 let rnd=Math.random;const r=a=>a[rnd()*a.length|0],cap=w=>w[0].toUpperCase()+w.slice(1),$=id=>document.getElementById(id);
 const textEl=$("text"),inp=$("inp");
-let mode="free",fixedText=null,finite=false,curSeed="",curLesson=1,chInfo=null,kA={},kE={},champ="",myAv="",daily=false,stash=null,T=30,level="easy",target="",typed="",keys=0,errs=0,start=0,timer=null,running=false,counting=false,done=false,samples=[],last=null;
+let mode="free",pace=0,fixedText=null,finite=false,curSeed="",curLesson=1,chInfo=null,kA={},kE={},champ="",myAv="",daily=false,stash=null,T=30,level="easy",target="",typed="",keys=0,errs=0,start=0,timer=null,running=false,counting=false,done=false,samples=[],last=null;
 let sound=true,rm=matchMedia("(prefers-reduced-motion: reduce)").matches,ac=null,myName="",uid=null,pb=null,owner=false,owners=new Set();
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 
@@ -154,8 +181,8 @@ $("snd").onclick=()=>{sound=!sound;ls("snd",sound?"1":"0");applyPrefs()};
 $("mot").onclick=()=>{rm=!rm;ls("rm",rm?"1":"0");applyPrefs()};
 
 // ---- text generation ----
-const opt=()=>mode==="challenge"?{p:chInfo.x.includes("p"),n:chInfo.x.includes("n"),h:chInfo.x.includes("h")}:mode!=="free"?{p:0,n:0,h:0}:{p:$("xp").checked,n:$("xn").checked,h:$("xh").checked};
-const extras=()=>{const o=opt();return(o.p?"p":"")+(o.n?"n":"")+(o.h?"h":"")};
+const opt=()=>mode==="challenge"?{p:chInfo.x.includes("p"),n:chInfo.x.includes("n"),h:chInfo.x.includes("h"),q:chInfo.x.includes("q")}:mode!=="free"?{p:0,n:0,h:0,q:0}:{p:$("xp").checked,n:$("xn").checked,h:$("xh").checked,q:$("xq").checked};
+const extras=()=>{const o=opt();return(o.p?"p":"")+(o.n?"n":"")+(o.h?"h":"")+(o.q?"q":"")};
 function word(){const o=opt();let w;
   if(o.h&&rnd()<.3)w=r(HARDW);
   else if(level==="easy")w=r(EASY);
@@ -165,13 +192,15 @@ function word(){const o=opt();let w;
   if(o.n&&rnd()<.2)w=String(rnd()*1000|0);
   if(o.p&&rnd()<.25)w+=r([",",".","!","?",";",":"]);
   return w}
-const more=n=>Array.from({length:n},word).join(" ");
+const more=n=>opt().q?quotes(n):Array.from({length:n},word).join(" ");
+const QUOTES=["The journey of a thousand miles begins with a single step.","Practice makes perfect.","Actions speak louder than words.","Knowledge is power.","A stitch in time saves nine.","Where there is a will, there is a way.","The early bird catches the worm.","Slow and steady wins the race.","Better late than never.","Every cloud has a silver lining.","Rome was not built in a day.","Honesty is the best policy.","Fortune favours the brave.","Well begun is half done.","A rolling stone gathers no moss.","Look before you leap.","Many hands make light work.","Don’t count your chickens before they hatch.","The pen is mightier than the sword.","All that glitters is not gold."];
+function quotes(n){let t=[],c=0;while(c<n){const q=r(QUOTES);t.push(q);c+=q.split(" ").length}return t.join(" ")}
 
 // ---- options ----
 function buttons(box,list,cur,fn){list.forEach(([v,l])=>{const b=document.createElement("button");b.className="opt"+(v===cur?" on":"");b.textContent=l;
   b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");fn(v);changed()};box.appendChild(b)})}
 buttons($("times"),TIMES,T,v=>T=v);buttons($("levels"),LEVELS,level,v=>level=v);
-["xp","xn","xh"].forEach(id=>$(id).onchange=changed);
+["xp","xn","xh","xq"].forEach(id=>$(id).onchange=changed);
 function changed(){reset();syncFilters();loadPB()}
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const durLabel=t=>(TIMES.find(x=>x[0]===t)||[0,"Custom "+fmt(t)])[1];
@@ -183,16 +212,16 @@ $("ctime").onkeydown=e=>{if(e.key==="Enter"){e.stopPropagation();$("cset").click
 // ---- test ----
 function reset(){clearInterval(timer);clearInterval(counting);counting=false;running=false;done=false;kA={};kE={};curSeed=mode==="challenge"?chInfo.seed:Math.random().toString(36).slice(2,8);rnd=(mode==="free"||mode==="challenge")?seeded(curSeed):Math.random;target=fixedText!==null?fixedText:daily?dailyText():more(80);typed="";keys=errs=0;start=0;samples=[];
   $("timer").innerHTML="<b>"+fmt(T)+"</b> left";$("fill").style.width="100%";$("wpm").textContent=0;$("acc").textContent=100;$("cd").style.display="none";inp.value="";render()}
-function render(){let h="";for(let i=0;i<target.length;i++){const ch=target[i].replace("&","&amp;").replace("<","&lt;");let c=i<typed.length?(typed[i]===target[i]?"c":"w"):"";if(i===typed.length&&running)c+=" cur";h+=c?'<span class="'+c.trim()+'">'+ch+"</span>":ch}
-  textEl.innerHTML=h;const k=textEl.querySelector(".cur");if(k)textEl.scrollTop=Math.max(0,k.offsetTop-textEl.offsetTop-textEl.clientHeight/3)}
+function render(){const gi=running&&pace?Math.floor(pace*5*(Date.now()-start)/60000):-1;let h="";for(let i=0;i<target.length;i++){const ch=target[i].replace("&","&amp;").replace("<","&lt;");let c=i<typed.length?(typed[i]===target[i]?"c":"w"):"";if(i===typed.length&&running)c+=" cur";if(i===gi)c+=" gh";h+=c?'<span class="'+c.trim()+'">'+ch+"</span>":ch}
+  textEl.innerHTML=h;const k=textEl.querySelector(".cur");if(k)textEl.scrollTop=Math.max(0,k.offsetTop-textEl.offsetTop-textEl.clientHeight/3);kbMark()}
 function stats(el){let ok=0;for(let i=0;i<typed.length;i++)if(typed[i]===target[i])ok++;return{wpm:el>0?Math.round(ok/5/(el/60)):0,acc:keys?Math.round((keys-errs)/keys*100):100}}
 function focusIn(){inp.focus({preventScroll:true});textEl.classList.add("focus")}
-function begin(){if(counting||running)return;if(done)reset();focusIn();$("res").hidden=true;let n=3;const cd=$("cd");cd.style.display="grid";cd.textContent=n;beep(440,.08,"sine",.1);
+function begin(){if(counting||running)return;if(done)reset();pace=mode==="lesson"?0:getPace();focusIn();$("res").hidden=true;let n=3;const cd=$("cd");cd.style.display="grid";cd.textContent=n;beep(440,.08,"sine",.1);
   counting=setInterval(()=>{n--;if(n>0){cd.textContent=n;beep(440,.08,"sine",.1)}else{clearInterval(counting);counting=false;cd.textContent="Go!";beep(880,.15,"sine",.12);
     setTimeout(()=>cd.style.display="none",350);running=true;start=Date.now();timer=setInterval(tick,200);render();focusIn()}},rm?600:800)}
 function tick(){const el=(Date.now()-start)/1000;while(samples.length<Math.min(Math.floor(el),T))samples.push(stats(samples.length+1).wpm);
   $("timer").innerHTML="<b>"+fmt(Math.max(0,Math.ceil(T-el)))+"</b> left";$("fill").style.width=Math.max(0,100-el/T*100)+"%";
-  const s=stats(el);$("wpm").textContent=s.wpm;$("acc").textContent=s.acc;if(el>=T)finish()}
+  const s=stats(el);$("wpm").textContent=s.wpm;$("acc").textContent=s.acc;if(pace)render();if(el>=T)finish()}
 function finish(){clearInterval(timer);running=false;done=true;const el=finite?Math.max(1,(Date.now()-start)/1000):T;while(samples.length<Math.ceil(el))samples.push(stats(samples.length+1).wpm);
   const s=stats(el);last=s;$("wpm").textContent=s.wpm;$("acc").textContent=s.acc;$("fill").style.width="0%";render();showResults(s);save(s)}
 inp.oninput=()=>{if(!running){inp.value=typed;return}const v=inp.value;
@@ -210,8 +239,10 @@ function beep(f,d,type,vol){if(!sound)return;try{ac=ac||new(window.AudioContext|
 // ---- results ----
 const levelName=()=>daily?"Daily Challenge":LEVELS.find(l=>l[0]===level)[1];
 const modeLabel=()=>mode==="lesson"?"Lesson "+curLesson+" · "+LES[curLesson-1][0]:mode==="weak"?"Weak-key practice":(mode==="challenge"?"Friend challenge · ":"")+durLabel(T)+" · "+levelName()+xLabel(extras());
-const xLabel=x=>x?" + "+[x.includes("p")&&"punctuation",x.includes("n")&&"numbers",x.includes("h")&&"hard words"].filter(Boolean).join(", "):"";
-function showResults(s){$("res").hidden=false;$("rw").textContent=s.wpm;$("ra").textContent=s.acc+"%";$("rk").textContent=keys;$("re").textContent=errs;
+const xLabel=x=>x?" + "+[x.includes("p")&&"punctuation",x.includes("n")&&"numbers",x.includes("h")&&"hard words",x.includes("q")&&"quotes"].filter(Boolean).join(", "):"";
+function showResults(s){$("res").hidden=false;
+  {const rm2=$("racemsg"),g=$("race").value;rm2.hidden=!(g!=="off"&&mode!=="lesson");if(!rm2.hidden){const who=g==="ghost"?"your personal-best ghost":"the "+pace+" WPM bot";
+    rm2.textContent=!pace?"👻 No personal best yet for this mode, so the ghost didn’t run.":s.wpm>pace?"🏁 You beat "+who+" by "+(s.wpm-pace)+" WPM!":s.wpm===pace?"🤝 You tied with "+who+"!":"👻 "+who+" won by "+(pace-s.wpm)+" WPM. Try again!"}}$("rw").textContent=s.wpm;$("ra").textContent=s.acc+"%";$("rk").textContent=keys;$("re").textContent=errs;
   $("rmode").textContent=modeLabel();$("chal").hidden=mode==="lesson"||mode==="weak"||mode==="daily";$("nextl").hidden=true;$("pbmsg").className="pb";$("pbmsg").textContent=myName?"Saving…":"Log in to save scores and track your personal best.";$("shn").textContent="";
   $("chart").innerHTML=trend(samples,fmt(samples.length),"WPM over time","WPM during the test, ending at "+s.wpm+" WPM");
   $("res").scrollIntoView({behavior:rm?"auto":"smooth",block:"nearest"})}
@@ -222,7 +253,7 @@ $("share").onclick=async()=>{if(!last)return;const t="I typed "+last.wpm+" WPM w
 const toEmail=u=>u.toLowerCase()+"@typing-test.app",st=t=>$("nst").textContent=t;
 async function authUI(){const {data:{session}}=await sb.auth.getSession();myName="";uid=session?session.user.id:null;
   if(uid){const {data}=await sb.from("profiles").select("username,avatar").eq("id",uid).maybeSingle();myName=data?data.username:"";myAv=data?data.avatar||"":""}
-  $("authbox").hidden=!!myName;$("userbox").hidden=!myName;$("who").textContent=myName;$("hist").hidden=!myName;loadOwner();loadPB();loadHist();if(location.hash==="#profile")loadProfile()}
+  $("authbox").hidden=!!myName;$("userbox").hidden=!myName;$("who").textContent=myName;$("hist").hidden=!myName;loadOwner();loadPB();loadHist();loadStreak();if(location.hash==="#profile")loadProfile()}
 function creds(){const u=$("un").value.trim(),p=$("pw").value;if(!/^[A-Za-z0-9_]{3,20}$/.test(u)){st("❌ Username: 3–20 letters, numbers or _");return null}
   if(p.length<6){st("❌ Password must be at least 6 characters");return null}return{u,p}}
 $("signup").onclick=async()=>{const c=creds();if(!c)return;st("Creating account…");const {data:ok}=await sb.rpc("username_available",{p_name:c.u});
@@ -251,7 +282,7 @@ async function save(s){
   if(pb&&(s.wpm>pb.wpm||(s.wpm===pb.wpm&&s.acc>pb.acc))){m.textContent="🎉 New personal best! "+s.wpm+" WPM (previous "+pb.wpm+")";m.className="pb pop";[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.18,"triangle",.14),i*120))}
   else if(!pb){m.textContent="🎯 First score in this mode, that’s your personal best!";m.className="pb pop"}
   else m.textContent="Saved. Your personal best here: "+pb.wpm+" WPM, "+pb.acc+"%";
-  if(!pb||s.wpm>pb.wpm||(s.wpm===pb.wpm&&s.acc>pb.acc))pb={wpm:s.wpm,acc:s.acc};loadLb();loadHist();if(daily)loadDaily()}
+  if(!pb||s.wpm>pb.wpm||(s.wpm===pb.wpm&&s.acc>pb.acc))pb={wpm:s.wpm,acc:s.acc};loadLb();loadHist();loadStreak();if(daily)loadDaily()}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const PER=10;
 async function loadHist(pg=0){if(!uid)return;
@@ -261,7 +292,7 @@ async function loadHist(pg=0){if(!uid)return;
   if(pg>0&&!data.length){loadHist(pages-1);return}
   if(!data.length){$("hl").textContent="No tests yet. Finish one to start your history.";return}
   $("hl").innerHTML='<table><tr><th>When</th><th>Test</th><th class="n">WPM</th><th class="n">Accuracy</th></tr>'+data.map(x=>{const d=new Date(x.created_at);
-    return"<tr><td>"+d.toLocaleDateString([], {day:"numeric",month:"short"})+" "+d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+"</td><td>"+durLabel(x.duration)+" · "+esc(x.level)+(x.extras?" · "+esc(x.extras.replace("p","✍️").replace("n","🔢").replace("h","🧠")):"")+'</td><td class="n">'+x.wpm+'</td><td class="n">'+x.acc+"%</td></tr>"}).join("")+
+    return"<tr><td>"+d.toLocaleDateString([], {day:"numeric",month:"short"})+" "+d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+"</td><td>"+durLabel(x.duration)+" · "+esc(x.level)+(x.extras?" · "+esc(x.extras.replace("p","✍️").replace("n","🔢").replace("h","🧠").replace("q","💬")):"")+'</td><td class="n">'+x.wpm+'</td><td class="n">'+x.acc+"%</td></tr>"}).join("")+
     '</table><div class="row" style="justify-content:space-between;margin-top:.75rem"><button class="opt" id="hprev"'+(pg===0?" disabled":"")+'>◀ Previous</button><span class="note">Page '+(pg+1)+" of "+pages+" · "+count+' tests</span><button class="opt" id="hnext"'+(pg>=pages-1?" disabled":"")+'>Next ▶</button></div>';
   $("hprev").onclick=()=>loadHist(pg-1);$("hnext").onclick=()=>loadHist(pg+1)}
 
@@ -299,10 +330,10 @@ function seeded(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h
 function dailyText(){const L=level;level="normal";rnd=seeded("typing-"+dayKey());const t=Array.from({length:220},word).join(" ");rnd=Math.random;level=L;return t}
 async function loadDaily(){$("dd").textContent=dayKey()+" UTC";const {data,error}=await sb.rpc("leaderboard",{p_duration:60,p_level:"daily",p_since:dayKey()+"T00:00:00Z"});
   $("dlb").innerHTML=error?"Couldn’t load today’s board.":data.length?boardHtml(data):"No scores yet today. Be the first!"}
-const BADGES=[["🌱","First test",s=>s.tests>=1],["🔟","10 tests",s=>s.tests>=10],["💯","100 tests",s=>s.tests>=100],["🚶","40 WPM club",s=>s.best_wpm>=40],["🏃","60 WPM club",s=>s.best_wpm>=60],["🚀","80 WPM club",s=>s.best_wpm>=80],["⚡","100 WPM club",s=>s.best_wpm>=100],["🎯","Perfect accuracy",s=>s.perfect>=1],["⏱️","5+ min test",s=>s.long>=1],["📅","7 daily days",s=>s.daily_days>=7],["🔥","10 hard tests",s=>s.hard>=10]];
+const BADGES=[["🌱","First test",s=>s.tests>=1],["🔟","10 tests",s=>s.tests>=10],["💯","100 tests",s=>s.tests>=100],["🚶","40 WPM club",s=>s.best_wpm>=40],["🏃","60 WPM club",s=>s.best_wpm>=60],["🚀","80 WPM club",s=>s.best_wpm>=80],["⚡","100 WPM club",s=>s.best_wpm>=100],["🎯","Perfect accuracy",s=>s.perfect>=1],["⏱️","5+ min test",s=>s.long>=1],["📅","7 daily days",s=>s.daily_days>=7],["🔥","10 hard tests",s=>s.hard>=10],["🔥","3-day streak",s=>s.streak>=3],["🔥","7-day streak",s=>s.streak>=7],["🔥","30-day streak",s=>s.streak>=30]];
 async function loadProfile(){const box=$("pinfo");if(!uid){box.innerHTML="<h2>👤 Profile</h2><p class='note'>Log in to see your profile, badges and progress.</p>";return}
-  const [a,b,c]=await Promise.all([sb.rpc("my_stats"),sb.rpc("my_bests"),sb.from("scores").select("wpm").eq("user_id",uid).eq("extras","").order("created_at",{ascending:false}).limit(30)]);
-  const s=a.data||{tests:0,best_wpm:0,avg_wpm:0,minutes:0,perfect:0,long:0,daily_days:0,hard:0},vals=(c.data||[]).map(x=>x.wpm).reverse(),got=BADGES.filter(x=>x[2](s)).length;
+  const [a,b,c,d]=await Promise.all([sb.rpc("my_stats"),sb.rpc("my_bests"),sb.from("scores").select("wpm").eq("user_id",uid).eq("extras","").order("created_at",{ascending:false}).limit(30),sb.rpc("my_streak")]);
+  const s=a.data||{tests:0,best_wpm:0,avg_wpm:0,minutes:0,perfect:0,long:0,daily_days:0,hard:0},vals=(c.data||[]).map(x=>x.wpm).reverse(),got=(s.streak=((d.data||{}).best)||0,BADGES.filter(x=>x[2](s)).length);
   box.innerHTML="<h2>"+avHtml(myAv,36)+esc(myName)+' <span class="ttl">'+titleFor(s.best_wpm)+"</span></h2>"+editHtml()+"<div class='grid'><div><span class='note'>Tests</span><b>"+s.tests+"</b></div><div><span class='note'>Best WPM</span><b>"+s.best_wpm+"</b></div><div><span class='note'>Average WPM</span><b>"+s.avg_wpm+"</b></div><div><span class='note'>Minutes typed</span><b>"+s.minutes+"</b></div></div>"+
    "<h2>🏅 Badges ("+got+"/"+BADGES.length+")</h2><div class='grid'>"+BADGES.map(([i,n,f])=>"<div class='bd"+(f(s)?" got":"")+"'><span>"+i+"</span>"+n+"</div>").join("")+"</div>"+
    "<h2>📈 Recent progress</h2>"+(vals.length>1?trend(vals,"latest","WPM, last "+vals.length+" tests","Your WPM over your last "+vals.length+" tests"):"<p class='note'>Finish a couple of tests to see your progress.</p>")+
@@ -311,7 +342,7 @@ async function loadAdmin(){if(!owner)return;const {data}=await sb.rpc("admin_sta
   $("ad").innerHTML="<div class='grid'><div><span class='note'>Players</span><b>"+data.players+"</b></div><div><span class='note'>New (7 days)</span><b>"+data.new_week+"</b></div><div><span class='note'>Tests today</span><b>"+data.tests_today+"</b></div><div><span class='note'>Tests (7 days)</span><b>"+data.tests_week+"</b></div><div><span class='note'>Banned</span><b>"+data.banned+"</b></div></div><p>Recent sign-ups: "+(data.recent.map(x=>esc(x.username)).join(", ")||"none")+"</p>"}
 $("rb").onclick=async()=>{const n=$("rn").value.trim(),pw=$("rp").value;if(!n||pw.length<6){$("rst").textContent="❌ Enter a username and a password of 6+ characters";return}
   const {data}=await sb.rpc("admin_reset_password",{p_name:n,p_new:pw});$("rst").textContent=data==="ok"?"✅ Password changed. Tell the player their new password.":data==="none"?"❌ No such player":"❌ Not allowed";if(data==="ok")$("rp").value=""};
-const VIEWS=["test","daily","lessons","speak","board","profile","admin"];
+const VIEWS=["test","daily","lessons","speak","game","board","profile","admin"];
 function setMode(m,o={}){if(mode==="free")stash={T,level};if(m==="free"&&stash){T=stash.T;level=stash.level}
   mode=m;daily=m==="daily";finite=m==="lesson";fixedText=o.text??null;if(m==="daily"){T=60;level="daily"}if(o.T)T=o.T;if(o.level)level=o.level;reset();
   if(m==="free"){syncFilters();loadPB()}else if(m==="daily"){loadDaily();loadPB()}}
@@ -323,7 +354,7 @@ function showView(v){if(!VIEWS.includes(v)||(v==="admin"&&!owner))v="test";
   $("chbox").hidden=mode!=="challenge";if(mode==="challenge")$("chbox").textContent="⚔️ "+chInfo.name+" challenges you: beat "+chInfo.wpm+" WPM · "+durLabel(T)+" · "+levelName()+xLabel(extras());
   document.querySelectorAll("#menu>a[data-go]").forEach(a=>a.dataset.go===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   $("menu").classList.remove("open");$("burger").setAttribute("aria-expanded","false");
-  if(v==="board"){loadChamp()}if(v==="profile")loadProfile();if(v==="admin")loadAdmin();if(v==="lessons"){loadLessons();loadWeak()}if(v==="speak")spShow();scrollTo(0,0)}
+  if(v==="board"||v==="test"){loadChamp()}if(v==="profile")loadProfile();if(v==="admin")loadAdmin();if(v==="lessons"){loadLessons();loadWeak()}if(v==="speak")spShow();if(v!=="game"&&G)G.over=true;scrollTo(0,0)}
 addEventListener("hashchange",()=>showView(location.hash.slice(1)));
 document.addEventListener("click",e=>{if(!e.target.closest(".nav"))$("menu").classList.remove("open")});
 $("burger").onclick=()=>{const o=$("menu").classList.toggle("open");$("burger").setAttribute("aria-expanded",o)};
@@ -382,8 +413,41 @@ async function loadChamp(){const {data}=await sb.rpc("weekly_champion"),c=data&&
 $("chal").onclick=async()=>{if(!last)return;const u=location.origin+location.pathname+"?c="+[curSeed,T,level,extras(),last.wpm,myName||"A_friend"].join("."),t="⚔️ I typed "+last.wpm+" WPM. Beat me on the same passage: "+u;
   if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else{try{await navigator.clipboard.writeText(t);$("shn").textContent="✅ Challenge link copied"}catch(e){$("shn").textContent=t}}};
 {const c=(new URLSearchParams(location.search).get("c")||"").split(".");
- if(c.length===6&&/^[a-z0-9]{3,8}$/.test(c[0])&&+c[1]>=15&&+c[1]<=3600&&["easy","normal","hard"].includes(c[2])&&/^[pnh]*$/.test(c[3])&&+c[4]>0&&/^\w{1,20}$/.test(c[5])){
+ if(c.length===6&&/^[a-z0-9]{3,8}$/.test(c[0])&&+c[1]>=15&&+c[1]<=3600&&["easy","normal","hard"].includes(c[2])&&/^[pnhq]*$/.test(c[3])&&+c[4]>0&&/^\w{1,20}$/.test(c[5])){
   chInfo={seed:c[0],T:+c[1],level:c[2],x:c[3],wpm:+c[4],name:c[5]};setMode("challenge",{T:chInfo.T,level:chInfo.level});location.hash="#test"}}
+
+// ---- race pace, streak, on-screen keyboard, customization, falling-words game ----
+const getPace=()=>{const v=$("race").value;return v==="ghost"?(pb?pb.wpm:0):(+v||0)};
+async function loadStreak(){const el=$("streak");if(!uid){el.textContent="";return}const {data}=await sb.rpc("my_streak");if(!data){el.textContent="";return}
+  el.textContent=data.current>0?"🔥 "+data.current+"-day streak"+(data.today?"":" · practice today to keep it!"):"Practice today to start a streak!"}
+const KR=["`~ 1! 2@ 3# 4$ 5% 6^ 7& 8* 9( 0) -_ =+","qQ wW eE rR tT yY uU iI oO pP [{ ]} \\|","aA sS dD fF gG hH jJ kK lL ;: '\"","zZ xX cC vV bB nN mM ,< .> /?"];
+let kbOn=ls("kb")!=="0";const kb=$("kb");kb.hidden=!kbOn;
+kb.innerHTML=KR.map((row,ri)=>'<div class="kr">'+(ri===3?'<i class="k sh">⇧</i>':"")+row.split(" ").map(p=>'<i class="k" data-a="'+esc(p[0])+'" data-b="'+esc(p[1])+'">'+esc(/[a-z]/.test(p[0])?p[0].toUpperCase():p[0])+"</i>").join("")+(ri===3?'<i class="k sh">⇧</i>':"")+"</div>").join("")+'<div class="kr"><i class="k sp" data-a=" ">space</i></div>';
+function kbMark(){try{kbMark2()}catch(e){}}
+function kbMark2(){if(!kbOn)return;kb.querySelectorAll(".on").forEach(e=>e.classList.remove("on"));const ch=done?undefined:target[typed.length];if(!ch)return;let el=null,sh=false;
+  kb.querySelectorAll(".k[data-a]").forEach(k=>{if(k.dataset.a===ch)el=k;else if(k.dataset.b===ch){el=k;sh=true}});if(el)el.classList.add("on");if(sh)kb.querySelectorAll(".sh").forEach(e=>e.classList.add("on"))}
+$("kbt").onclick=()=>{kbOn=!kbOn;ls("kb",kbOn?"1":"0");kb.hidden=!kbOn;kbMark()};
+function applyCustom(){const R=document.documentElement.style,a=ls("cacc");
+  if(a){R.setProperty("--acc",a);const n=parseInt(a.slice(1),16);R.setProperty("--on",((n>>16)*.299+(n>>8&255)*.587+(n&255)*.114)/255>.6?"#111":"#fff")}else{R.removeProperty("--acc");R.removeProperty("--on")}
+  R.setProperty("--tf",ls("cfont")||'"IBM Plex Mono",ui-monospace,monospace');R.setProperty("--ts",ls("csize")||"1");
+  document.body.classList.remove("cb","cu");if(ls("ccar"))document.body.classList.add(ls("ccar"));
+  $("cacc").value=a||"#f2a900";$("cfont").value=ls("cfont")||"";$("csize").value=ls("csize")||"1";$("ccar").value=ls("ccar")||""}
+$("cacc").oninput=()=>{ls("cacc",$("cacc").value);applyCustom()};
+$("cres").onclick=()=>{["cacc","cfont","csize","ccar"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});applyCustom()};
+["cfont","csize","ccar"].forEach(id=>$(id).onchange=()=>{ls(id,$(id).value);applyCustom()});applyCustom();
+let G=null;
+function gameStart(){if(G)G.over=true;$("gf").querySelectorAll(".gw").forEach(e=>e.remove());G={w:[],score:0,lives:3,spawn:0,last:performance.now(),over:false};
+  $("gs").textContent=0;$("gl").textContent="❤️❤️❤️";$("gover").hidden=true;$("gin").value="";$("gin").focus();requestAnimationFrame(gameLoop)}
+function gameLoop(now){const g=G;if(!g||g.over)return;const dt=Math.min(.1,(now-g.last)/1000);g.last=now;g.spawn-=dt;
+  if(g.spawn<=0){g.spawn=Math.max(.8,2.2-g.score*.012);const w=r(g.score>150?NORMAL:EASY),el=document.createElement("div");el.className="gw";el.textContent=w;
+    el.style.cssText="position:absolute;top:0;left:"+(2+Math.random()*68)+"%;font-family:'IBM Plex Mono',monospace;font-weight:600;padding:.15rem .5rem;border-radius:8px;background:var(--panel);border:1px solid var(--acc)";$("gf").appendChild(el);g.w.push({w,el,y:0})}
+  const sp=45+g.score*.35,H=$("gf").clientHeight-30;
+  for(const o of g.w.slice()){o.y+=sp*dt;o.el.style.top=o.y+"px";if(o.y>H){o.el.remove();g.w.splice(g.w.indexOf(o),1);g.lives--;$("gl").textContent=g.lives>0?"❤️".repeat(g.lives):"💔";beep(120,.2,"square",.12);
+    if(g.lives<=0){g.over=true;const b=Math.max(+ls("gbest")||0,g.score);ls("gbest",String(b));$("gb").textContent=b;$("gover").hidden=false;$("gover").textContent="Game over · Score "+g.score+" (press Enter to retry)";return}}}
+  requestAnimationFrame(gameLoop)}
+$("gin").oninput=()=>{if(!G||G.over)return;const v=$("gin").value.trim().toLowerCase(),i=G.w.findIndex(o=>o.w===v);if(i>-1){const o=G.w.splice(i,1)[0];o.el.remove();G.score+=o.w.length;$("gs").textContent=G.score;$("gin").value="";beep(800,.06,"sine",.12)}};
+$("gin").onkeydown=e=>{if(e.key==="Enter"){e.stopPropagation();if(!G||G.over)gameStart()}};
+$("gstart").onclick=gameStart;$("gb").textContent=ls("gbest")||0;$("gover").hidden=false;
 reset();syncFilters();showView(location.hash.slice(1));authUI();loadChamp();$("dlb").onclick=$("lb").onclick;setInterval(()=>{loadLb();if(daily)loadDaily()},30000);
 </script>
 </body>
