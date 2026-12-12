@@ -7,9 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@400;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF2F7;--panel:#fff;--ink:#1B2A4A;--mute:#5F6E8C;--acc:#F2A900;--on:#1B2A4A;--ok:#2E8B57;--bad:#D7263D;--line:#D5DDEA}
-@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#121826;--panel:#1A2235;--ink:#E6ECF5;--mute:#8C9AB5;--line:#2A3550;color-scheme:dark}}
-[data-theme=dark]{--bg:#121826;--panel:#1A2235;--ink:#E6ECF5;--mute:#8C9AB5;--line:#2A3550;color-scheme:dark}
+:root{--bg:#F3F2EE;--panel:#FBFAF7;--ink:#2D3340;--mute:#667086;--acc:#D9A13B;--on:#2A2110;--ok:#4C9A72;--bad:#CF6262;--line:#E3E0D8;--r:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#14171F;--panel:#1B1F2A;--ink:#D6DAE4;--mute:#8E96A8;--line:#2A3040;--acc:#E0AE55;color-scheme:dark}}
+[data-theme=dark]{--bg:#14171F;--panel:#1B1F2A;--ink:#D6DAE4;--mute:#8E96A8;--line:#2A3040;--acc:#E0AE55;color-scheme:dark}
+[data-theme=paper]{--bg:#F2EBDD;--panel:#FAF5EA;--ink:#3B342A;--mute:#7C7160;--acc:#B7791F;--on:#fff;--ok:#4C8A5B;--bad:#B5483A;--line:#E3D8C3}
+[data-theme=nightshift]{--bg:#1A1612;--panel:#231E18;--ink:#E3D6C3;--mute:#9C8E7B;--acc:#E0A050;--on:#1A1612;--ok:#8DB56F;--bad:#D9776A;--line:#352D24;color-scheme:dark}
+[data-theme=dusk]{--bg:#171B24;--panel:#1E2330;--ink:#CBD2E1;--mute:#8A93A8;--acc:#8FA8E0;--on:#171B24;--ok:#7FBF9B;--bad:#D98B8B;--line:#2B3245;color-scheme:dark}
 [data-theme=ocean]{--bg:#0B2733;--panel:#103746;--ink:#E3F4F8;--mute:#8DB5C2;--acc:#3CC8C8;--on:#0B2733;--ok:#7BE0A0;--bad:#FF7A7A;--line:#1E4E5F;color-scheme:dark}
 [data-theme=neon]{--bg:#0D0D12;--panel:#17171F;--ink:#F2F2F7;--mute:#9A9AB0;--acc:#B8FF3C;--on:#0D0D12;--ok:#3CF2FF;--bad:#FF3C8A;--line:#2A2A38;color-scheme:dark}
 [data-theme=sakura]{--bg:#FFF1F4;--panel:#fff;--ink:#4A2030;--mute:#8E5E6E;--acc:#E85D8A;--on:#fff;--ok:#2E8B57;--bad:#C2185B;--line:#F3D3DC}
@@ -21,16 +24,16 @@
 [data-theme=mint]{--bg:#E9F8F2;--panel:#fff;--ink:#12372A;--mute:#4F7A68;--acc:#14B87F;--on:#fff;--ok:#1E8E5A;--bad:#D7263D;--line:#C6EBDD}
 [data-theme=hacker]{--bg:#020A04;--panel:#06140A;--ink:#B6F7C1;--mute:#5FA66D;--acc:#2BFF6B;--on:#020A04;--ok:#2BFF6B;--bad:#FF4D4D;--line:#0F3A1A;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
 main{max-width:900px;margin:0 auto;padding:1.5rem 1rem 3rem;display:grid;gap:1rem}
 h1{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:800;margin:0}
 h2{font-size:1.15rem;margin:0 0 .75rem}
 .top{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem 1.25rem;display:grid;gap:.75rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.3rem;display:grid;gap:.8rem;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px -16px rgba(0,0,0,.25)}
 .row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
 .lbl{color:var(--mute);min-width:6.5rem}
 button:disabled{opacity:.4;cursor:not-allowed}
-button,select{font:inherit;font-weight:600;border-radius:10px;padding:.5rem 1rem;min-height:40px;cursor:pointer;border:2px solid var(--acc);background:var(--acc);color:var(--on)}
+button,select{font:inherit;font-weight:500;border-radius:12px;padding:.5rem 1rem;min-height:40px;cursor:pointer;border:2px solid var(--acc);background:var(--acc);color:var(--on)}
 .opt,select{background:var(--panel);color:var(--ink);border-color:var(--line)}
 .opt.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -39,9 +42,9 @@ label.ck{display:flex;gap:.35rem;align-items:center;cursor:pointer}
 .bar{display:flex;gap:1.25rem;align-items:baseline;flex-wrap:wrap;color:var(--mute)}
 .bar b{color:var(--ink);font-size:1.5rem}#timer b{color:var(--acc)}
 .tube{height:14px;border-radius:7px;background:var(--bg);border:2px solid var(--line);overflow:hidden}
-#fill{height:100%;width:100%;background:repeating-linear-gradient(45deg,#E8B04B 0 6px,#D99A2B 6px 12px);transition:width .25s linear}
+#fill{height:100%;width:100%;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 55%,var(--panel)));border-radius:7px;transition:width .25s linear}
 .wrap{position:relative}
-#text{font-family:var(--tf,"IBM Plex Mono",ui-monospace,monospace);font-size:calc(clamp(1.05rem,3vw,1.4rem)*var(--ts,1));line-height:1.8;height:calc(1.8em*4 + 2rem);overflow:hidden;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:1rem 1.25rem;cursor:text;color:var(--mute);word-break:break-word;white-space:pre-wrap}
+#text{font-family:var(--tf,"IBM Plex Mono",ui-monospace,monospace);font-size:calc(clamp(1.05rem,3vw,1.4rem)*var(--ts,1));line-height:1.9;letter-spacing:.015em;height:calc(1.9em*4 + 2rem);overflow:hidden;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:1rem 1.25rem;cursor:text;color:var(--mute);word-break:break-word;white-space:pre-wrap}
 #text.focus{border-color:var(--acc)}
 .c{color:var(--ok)}.w{color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent);border-radius:3px}
 .cur{border-left:2px solid var(--acc);margin-left:-2px}
@@ -74,6 +77,20 @@ body.cb .cur{border-left:0;margin-left:0;background:color-mix(in srgb,var(--acc)
 .k.sh{min-width:3.2rem}.k.sp{min-width:14rem}.k.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
 @media (max-width:760px){#kb{display:none}}
 details.card summary{cursor:pointer;font-weight:600}
+.gx{display:none!important}
+#warm,#dim{position:fixed;inset:0;pointer-events:none;z-index:99}#warm{background:#ff9a3c;mix-blend-mode:multiply;opacity:var(--wf,0)}#dim{background:#000;opacity:var(--df,0)}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem;margin-top:.5rem}
+.cp{background:var(--bg);border-radius:14px;padding:.9rem 1rem;display:grid;gap:.6rem;align-content:start}
+.cp h3{margin:0;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:.45rem}
+.tile{display:flex;align-items:center;gap:.4rem;font-size:.8rem;padding:.4rem .6rem;min-height:38px;border:2px solid var(--line);justify-content:flex-start}
+.tile i{width:12px;height:12px;border-radius:50%;flex:none}.tile.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.sw{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:2px solid transparent}.sw.on{border-color:var(--ink)}
+input[type=color]{width:40px;height:34px;padding:0;border:0;background:none;border-radius:8px;cursor:pointer}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex-wrap:wrap}
+.seg button{flex:1;border:0;border-radius:0;background:var(--panel);color:var(--ink);min-height:38px;padding:.4rem .7rem}.seg button.on{background:var(--acc);color:var(--on)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+#cprev{font-family:var(--tf,"IBM Plex Mono",monospace);font-size:calc(1.1rem*var(--ts,1));padding:.8rem 1rem;background:var(--panel);border-radius:12px;line-height:1.9;letter-spacing:.015em}
 .vh,[hidden]{display:none!important}
 .nav{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);padding:.5rem 1rem}
 .nav-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:.5rem;justify-content:space-between;position:relative}
@@ -96,7 +113,7 @@ body.rm *{animation:none!important;transition:none!important}
 <body>
 <nav class="nav" aria-label="Main"><div class="nav-in"><a class="brand" href="#test">⌨️ Typing Test</a><button class="opt" id="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false">☰</button>
 <div id="menu"><a href="#test" data-go="test">Test</a><a href="#daily" data-go="daily">📅 Daily</a><a href="#lessons" data-go="lessons">📚 Lessons</a><a href="#speak" data-go="speak">🎤 Speak</a><a href="#game" data-go="game">🎮 Game</a><a href="#board" data-go="board">🏆 Leaderboard</a><a href="#profile" data-go="profile">👤 Profile</a><a href="#admin" data-go="admin" id="nadmin" hidden>🛠️ Admin</a>
-<span class="nav-set"><select id="theme" aria-label="Theme"><option value="">Auto theme</option><option value="light">Light</option><option value="dark">Dark</option><option value="ocean">Ocean</option><option value="neon">Neon</option><option value="sakura">Sakura</option><option value="forest">Forest</option><option value="sunset">Sunset</option><option value="lavender">Lavender</option><option value="mocha">Mocha</option><option value="midnight">Midnight (black)</option><option value="mint">Mint</option><option value="hacker">Hacker</option></select><button class="opt" id="snd"></button><button class="opt" id="mot"></button></span></div></div></nav>
+<span class="nav-set"><select id="theme" aria-label="Theme"><option value="">Auto theme</option><option value="light">Light</option><option value="dark">Dark</option><option value="ocean">Ocean</option><option value="neon">Neon</option><option value="paper">Paper (warm light)</option><option value="nightshift">Night shift (warm dark)</option><option value="dusk">Dusk (soft dark)</option><option value="sakura">Sakura</option><option value="forest">Forest</option><option value="sunset">Sunset</option><option value="lavender">Lavender</option><option value="mocha">Mocha</option><option value="midnight">Midnight (black)</option><option value="mint">Mint</option><option value="hacker">Hacker</option></select><button class="opt" id="snd"></button><button class="opt" id="mot"></button></span></div></div></nav>
 <main>
 
 <section class="card"><div class="row" id="authbox"><input class="t" id="un" maxlength="20" placeholder="Username" autocomplete="username"><input class="t" id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"><button id="login">Log in</button><button class="opt" id="signup">Sign up</button></div>
@@ -115,10 +132,23 @@ body.rm *{animation:none!important;transition:none!important}
 <section class="card" id="chbox" data-v="test" hidden></section>
 <section class="card" data-v="lessons"><h2>📚 Typing lessons</h2><p class="note" id="lnote"></p><div class="grid" id="lgrid"></div></section>
 <section class="card" data-v="lessons"><h2>🎯 Weak-key practice</h2><div id="wk" class="note"></div></section>
-<section class="card" data-v="game"><h2>🎮 Falling words</h2><p class="note">Type each word before it reaches the bottom. You have 3 lives, and the words speed up as you score.</p>
+<section class="card" data-v="game"><div class="seg" id="gtabs"></div></section>
+<section class="card gp" data-v="game" data-gp="fall"><h2>🎮 Falling words</h2><p class="note">Type each word before it reaches the bottom. You have 3 lives, and the words speed up as you score.</p>
 <div class="row"><b>Score <span id="gs">0</span></b><b>Lives <span id="gl">❤️❤️❤️</span></b><span class="note">Best: <span id="gb">0</span></span></div>
 <div id="gf" style="position:relative;height:320px;overflow:hidden;background:var(--bg);border:2px solid var(--line);border-radius:12px"><div id="gover" hidden style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:1.5rem;font-weight:800;background:color-mix(in srgb,var(--panel) 85%,transparent);z-index:2">Press Start</div></div>
 <div class="row"><input class="t" id="gin" placeholder="Type the words here" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type falling words"><button id="gstart">Start / Restart</button></div></section>
+<section class="card gp gx" data-v="game" data-gp="scr"><h2>🔀 Word scramble</h2><p class="note">Unscramble the letters and type the word. You have 60 seconds.</p>
+<div class="row"><b>Score <span id="scs">0</span></b><b>Time <span id="sct">60</span></b><span class="note">Best: <span id="scb">0</span></span></div>
+<div id="scw" style="font-size:2rem;font-weight:700;letter-spacing:.15em;text-align:center;padding:1.2rem 0;font-family:'IBM Plex Mono',monospace">Press Start</div>
+<div class="row"><input class="t" id="scin" placeholder="Type the word" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Unscrambled word"><button id="scgo">Start</button><button class="opt" id="scskip">Skip</button></div></section>
+<section class="card gp gx" data-v="game" data-gp="mem"><h2>🧠 Memory flash</h2><p class="note">A word flashes briefly. Type it from memory and press Enter. Words get longer and faster each level.</p>
+<div class="row"><b>Level <span id="mmlv">1</span></b><b>Lives <span id="mml">❤️❤️❤️</span></b><span class="note">Best level: <span id="mmb">0</span></span></div>
+<div id="mmw" style="font-size:2rem;font-weight:700;letter-spacing:.12em;text-align:center;padding:1.2rem 0;font-family:'IBM Plex Mono',monospace">Press Start</div>
+<div class="row"><input class="t" id="mmin" placeholder="Type it from memory, then Enter" autocomplete="off" autocapitalize="off" spellcheck="false" disabled aria-label="Remembered word"><button id="mmgo">Start</button></div></section>
+<section class="card gp gx" data-v="game" data-gp="wr"><h2>⚡ Word rush</h2><p class="note">30 seconds. Type the highlighted word and press Space. Every 5 correct words in a row raises your multiplier; a mistake resets it.</p>
+<div class="row"><b>Score <span id="wrs">0</span></b><b>Combo ×<span id="wrc">1</span></b><b>Time <span id="wrt">30</span></b><span class="note">Best: <span id="wrb">0</span></span></div>
+<div id="wrq" style="font-family:'IBM Plex Mono',monospace;font-size:1.3rem;line-height:2;padding:.6rem 0">Press Start</div>
+<div class="row"><input class="t" id="wrin" placeholder="Type, then Space" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Word rush input"><button id="wrgo">Start</button></div></section>
 <section class="card" data-v="speak"><h2>🎤 Speaking practice</h2><p class="note">Listen, then read the sentence aloud. Your browser’s speech recognition checks which words it heard (best in Chrome, Edge or Safari; needs microphone permission).</p>
 <div class="row" id="spd"><span class="lbl">Difficulty</span></div>
 <div class="row"><select id="splang" aria-label="Accent"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="en-IN">English (India)</option></select></div>
@@ -140,11 +170,7 @@ body.rm *{animation:none!important;transition:none!important}
 <div class="row"><button id="share">📤 Share result</button><button class="opt" id="chal">⚔️ Challenge a friend</button><button id="nextl" hidden>Next lesson ▶</button><button class="opt" id="again">Try again</button><span class="note" id="shn"></span></div></section>
 
 <section class="card" data-v="daily"><h2>Today’s leaderboard</h2><div id="dlb" class="tw note">Loading…</div></section>
-<details class="card" data-v="test" id="cust"><summary>🎨 Customize colors, font and caret</summary>
-<div class="row"><span class="lbl">Accent color</span><input type="color" id="cacc" value="#f2a900" aria-label="Accent color"><button class="opt" id="cres">Reset all</button></div>
-<div class="row"><span class="lbl">Typing font</span><select id="cfont"><option value="">IBM Plex Mono (default)</option><option value="Sora, sans-serif">Sora (modern)</option><option value="Lora, serif">Lora (serif)</option><option value="'Atkinson Hyperlegible', sans-serif">Atkinson (easy to read)</option><option value="'Courier New', monospace">Courier</option></select></div>
-<div class="row"><span class="lbl">Text size</span><select id="csize"><option value="0.85">Small</option><option value="1">Medium</option><option value="1.25">Large</option><option value="1.5">Extra large</option></select></div>
-<div class="row"><span class="lbl">Caret style</span><select id="ccar"><option value="">Line</option><option value="cb">Block</option><option value="cu">Underline</option></select></div></details>
+<details class="card" data-v="test" id="cust"><summary>🎨 Customize: themes, colors, font and eye comfort</summary><div id="cg" class="cg"></div></details>
 <section class="card" data-v="test board"><h2 id="lbt">Leaderboard</h2><div id="champ" class="pb"></div>
 <div class="row"><select id="fd" aria-label="Duration"></select><select id="fl" aria-label="Difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select><select id="fp" aria-label="Time period"><option value="all">All time</option><option value="week">This week</option><option value="today">Today</option></select></div>
 <div id="lb" class="tw note">Loading…</div></section>
@@ -156,6 +182,7 @@ body.rm *{animation:none!important;transition:none!important}
 <section class="card" data-v="admin"><h2>📊 Dashboard</h2><div id="ad" class="note">Loading…</div>
 <h2>🔑 Reset a player’s password</h2><div class="row"><input class="t" id="rn" maxlength="20" placeholder="Username"><input class="t" id="rp" placeholder="New password (6+)"><button id="rb">Reset</button></div><p class="note" id="rst"></p></section>
 </main>
+<div id="warm" aria-hidden="true"></div><div id="dim" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 const sb=supabase.createClient("https://chnfryfbvlepocmzrnev.supabase.co","sb_publishable_Nx-pdxt_eBvERpFhh-eA0g_NASFCGnW");
@@ -354,7 +381,7 @@ function showView(v){if(!VIEWS.includes(v)||(v==="admin"&&!owner))v="test";
   $("chbox").hidden=mode!=="challenge";if(mode==="challenge")$("chbox").textContent="⚔️ "+chInfo.name+" challenges you: beat "+chInfo.wpm+" WPM · "+durLabel(T)+" · "+levelName()+xLabel(extras());
   document.querySelectorAll("#menu>a[data-go]").forEach(a=>a.dataset.go===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   $("menu").classList.remove("open");$("burger").setAttribute("aria-expanded","false");
-  if(v==="board"||v==="test"){loadChamp()}if(v==="profile")loadProfile();if(v==="admin")loadAdmin();if(v==="lessons"){loadLessons();loadWeak()}if(v==="speak")spShow();if(v!=="game"&&G)G.over=true;scrollTo(0,0)}
+  if(v==="board"||v==="test"){loadChamp()}if(v==="profile")loadProfile();if(v==="admin")loadAdmin();if(v==="lessons"){loadLessons();loadWeak()}if(v==="speak")spShow();if(v!=="game")stopGames();else showGame(curGame);scrollTo(0,0)}
 addEventListener("hashchange",()=>showView(location.hash.slice(1)));
 document.addEventListener("click",e=>{if(!e.target.closest(".nav"))$("menu").classList.remove("open")});
 $("burger").onclick=()=>{const o=$("menu").classList.toggle("open");$("burger").setAttribute("aria-expanded",o)};
@@ -427,14 +454,34 @@ function kbMark(){try{kbMark2()}catch(e){}}
 function kbMark2(){if(!kbOn)return;kb.querySelectorAll(".on").forEach(e=>e.classList.remove("on"));const ch=done?undefined:target[typed.length];if(!ch)return;let el=null,sh=false;
   kb.querySelectorAll(".k[data-a]").forEach(k=>{if(k.dataset.a===ch)el=k;else if(k.dataset.b===ch){el=k;sh=true}});if(el)el.classList.add("on");if(sh)kb.querySelectorAll(".sh").forEach(e=>e.classList.add("on"))}
 $("kbt").onclick=()=>{kbOn=!kbOn;ls("kb",kbOn?"1":"0");kb.hidden=!kbOn;kbMark()};
+const THEMES=[["","Auto","#F3F2EE","#D9A13B"],["light","Light","#F3F2EE","#D9A13B"],["dark","Dark","#14171F","#E0AE55"],["paper","Paper","#F2EBDD","#B7791F"],["nightshift","Night shift","#1A1612","#E0A050"],["dusk","Dusk","#171B24","#8FA8E0"],["ocean","Ocean","#0B2733","#3CC8C8"],["forest","Forest","#0F1F17","#6FCF7F"],["mocha","Mocha","#1E1712","#D9A066"],["sunset","Sunset","#2A1320","#FF8A4C"],["lavender","Lavender","#F3EEFB","#8B5CF6"],["mint","Mint","#E9F8F2","#14B87F"],["sakura","Sakura","#FFF1F4","#E85D8A"],["midnight","Midnight","#000000","#7C9CFF"],["neon","Neon","#0D0D12","#B8FF3C"],["hacker","Hacker","#020A04","#2BFF6B"]];
+const ACCS=["#D9A13B","#E0705A","#D9638F","#9A7BE0","#5B8DEF","#3FB6C4","#4FAE7B","#A3B85C"];
+const FONTS=[["","Mono","'IBM Plex Mono',monospace"],["Sora, sans-serif","Modern","Sora,sans-serif"],["Lora, serif","Serif","Lora,serif"],["'Atkinson Hyperlegible', sans-serif","Easy read","'Atkinson Hyperlegible',sans-serif"],["'Courier New', monospace","Courier","'Courier New',monospace"]];
+function buildCustom(){const grp=(t,h)=>'<div class="cp"><h3>'+t+"</h3>"+h+"</div>";
+  $("cg").innerHTML=grp("Theme",'<div class="tg">'+THEMES.map(t=>'<button class="tile" data-th="'+t[0]+'" style="background:'+t[2]+";color:"+t[3]+'" aria-label="'+t[1]+' theme"><i style="background:'+t[3]+'"></i>'+t[1]+"</button>").join("")+"</div>")+
+  grp("Accent color",'<div class="row">'+ACCS.map(c=>'<button class="sw" data-ac="'+c+'" style="background:'+c+'" aria-label="Accent '+c+'"></button>').join("")+'<input type="color" id="cacc" aria-label="Custom accent color"></div><button class="opt" id="cres">Reset all</button>')+
+  grp("Typing font",'<div class="seg" id="sfont">'+FONTS.map(f=>'<button data-f="'+esc(f[0])+'" style="font-family:'+f[2]+'">'+f[1]+"</button>").join("")+"</div>")+
+  grp("Caret",'<div class="seg" id="scar"><button data-c="">Line</button><button data-c="cb">Block</button><button data-c="cu">Underline</button></div>')+
+  grp("Text size",'<input type="range" id="csize" min="0.85" max="1.6" step="0.05" aria-label="Text size">')+
+  grp("Eye comfort",'<span class="note">Warm light (less blue)</span><input type="range" id="cwarm" min="0" max="0.5" step="0.02" aria-label="Warm light"><span class="note">Dimmer</span><input type="range" id="cdim" min="0" max="0.5" step="0.02" aria-label="Dimmer">')+
+  '<div class="cp" style="grid-column:1/-1"><h3>Preview</h3><div id="cprev">The quick brown fox jumps over the lazy dog<span class="cur"> </span></div></div>'}
 function applyCustom(){const R=document.documentElement.style,a=ls("cacc");
   if(a){R.setProperty("--acc",a);const n=parseInt(a.slice(1),16);R.setProperty("--on",((n>>16)*.299+(n>>8&255)*.587+(n&255)*.114)/255>.6?"#111":"#fff")}else{R.removeProperty("--acc");R.removeProperty("--on")}
-  R.setProperty("--tf",ls("cfont")||'"IBM Plex Mono",ui-monospace,monospace');R.setProperty("--ts",ls("csize")||"1");
+  R.setProperty("--tf",ls("cfont")||'"IBM Plex Mono",ui-monospace,monospace');R.setProperty("--ts",ls("csize")||"1");R.setProperty("--wf",ls("cwarm")||"0");R.setProperty("--df",ls("cdim")||"0");
   document.body.classList.remove("cb","cu");if(ls("ccar"))document.body.classList.add(ls("ccar"));
-  $("cacc").value=a||"#f2a900";$("cfont").value=ls("cfont")||"";$("csize").value=ls("csize")||"1";$("ccar").value=ls("ccar")||""}
-$("cacc").oninput=()=>{ls("cacc",$("cacc").value);applyCustom()};
-$("cres").onclick=()=>{["cacc","cfont","csize","ccar"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});applyCustom()};
-["cfont","csize","ccar"].forEach(id=>$(id).onchange=()=>{ls(id,$(id).value);applyCustom()});applyCustom();
+  $("cacc").value=a||"#d9a13b";$("csize").value=ls("csize")||"1";$("cwarm").value=ls("cwarm")||"0";$("cdim").value=ls("cdim")||"0";
+  document.querySelectorAll("#sfont button").forEach(b=>b.classList.toggle("on",b.dataset.f===(ls("cfont")||"")));
+  document.querySelectorAll("#scar button").forEach(b=>b.classList.toggle("on",b.dataset.c===(ls("ccar")||"")));
+  document.querySelectorAll(".tile").forEach(b=>b.classList.toggle("on",b.dataset.th===($("theme").value||"")));
+  document.querySelectorAll(".sw").forEach(b=>b.classList.toggle("on",b.dataset.ac===a))}
+$("cg").onclick=e=>{const t=e.target.closest("[data-th],[data-ac],[data-f],[data-c],#cres");if(!t)return;
+  if(t.classList.contains("tile")){$("theme").value=t.dataset.th;ls("theme",t.dataset.th);applyPrefs()}
+  else if(t.dataset.ac)ls("cacc",t.dataset.ac);else if(t.closest("#sfont"))ls("cfont",t.dataset.f);else if(t.closest("#scar"))ls("ccar",t.dataset.c);
+  else if(t.id==="cres")["cacc","cfont","csize","ccar","cwarm","cdim"].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});
+  applyCustom()};
+$("cg").oninput=e=>{const id=e.target.id;if(["cacc","csize","cwarm","cdim"].includes(id)){ls(id,e.target.value);applyCustom()}};
+$("theme").addEventListener("change",()=>applyCustom());
+buildCustom();applyCustom();
 let G=null;
 function gameStart(){if(G)G.over=true;$("gf").querySelectorAll(".gw").forEach(e=>e.remove());G={w:[],score:0,lives:3,spawn:0,last:performance.now(),over:false};
   $("gs").textContent=0;$("gl").textContent="❤️❤️❤️";$("gover").hidden=true;$("gin").value="";$("gin").focus();requestAnimationFrame(gameLoop)}
@@ -448,6 +495,35 @@ function gameLoop(now){const g=G;if(!g||g.over)return;const dt=Math.min(.1,(now-
 $("gin").oninput=()=>{if(!G||G.over)return;const v=$("gin").value.trim().toLowerCase(),i=G.w.findIndex(o=>o.w===v);if(i>-1){const o=G.w.splice(i,1)[0];o.el.remove();G.score+=o.w.length;$("gs").textContent=G.score;$("gin").value="";beep(800,.06,"sine",.12)}};
 $("gin").onkeydown=e=>{if(e.key==="Enter"){e.stopPropagation();if(!G||G.over)gameStart()}};
 $("gstart").onclick=gameStart;$("gb").textContent=ls("gbest")||0;$("gover").hidden=false;
+
+let curGame="fall",SC=null,MM=null,WR=null;
+const GT=[["fall","🎮 Falling"],["scr","🔀 Scramble"],["mem","🧠 Memory"],["wr","⚡ Rush"]];
+$("gtabs").innerHTML=GT.map(g=>'<button data-g="'+g[0]+'">'+g[1]+"</button>").join("");
+function stopGames(){[G,SC,MM,WR].forEach(x=>{if(x){x.over=true;clearInterval(x.iv)}})}
+function showGame(g){curGame=g;stopGames();document.querySelectorAll(".gp").forEach(e=>e.classList.toggle("gx",e.dataset.gp!==g));document.querySelectorAll("#gtabs button").forEach(b=>b.classList.toggle("on",b.dataset.g===g))}
+$("gtabs").onclick=e=>{const b=e.target.closest("[data-g]");if(b)showGame(b.dataset.g)};
+const best=(k,v)=>{const b=Math.max(+ls(k)||0,v);ls(k,String(b));return b};
+// scramble
+function scNext(){const w=r(NORMAL.concat(EASY).filter(x=>x.length>=4));SC.word=w;let a=[...w];do a.sort(()=>Math.random()-.5);while(a.join("")===w);$("scw").textContent=a.join(" ").toUpperCase();$("scin").value=""}
+$("scgo").onclick=()=>{stopGames();SC={score:0,end:Date.now()+60000,over:false};$("scs").textContent=0;scNext();$("scin").focus();
+  SC.iv=setInterval(()=>{const l=Math.max(0,Math.ceil((SC.end-Date.now())/1000));$("sct").textContent=l;if(l<=0){clearInterval(SC.iv);SC.over=true;$("scb").textContent=best("scbest",SC.score);$("scw").textContent="Time! Score "+SC.score}},250)};
+$("scin").oninput=()=>{if(!SC||SC.over)return;if($("scin").value.trim().toLowerCase()===SC.word){SC.score+=SC.word.length;$("scs").textContent=SC.score;beep(800,.06,"sine",.12);scNext()}};
+$("scskip").onclick=()=>{if(SC&&!SC.over)scNext()};$("scb").textContent=ls("scbest")||0;
+// memory
+function mmNext(){const len=Math.min(3+MM.lv,10),pool=[...EASY,...NORMAL,...HARDW].filter(x=>x.length===len||x.length===len+1);MM.w=r(pool.length?pool:NORMAL);
+  $("mmw").textContent=MM.w;$("mmin").value="";$("mmin").disabled=true;setTimeout(()=>{if(!MM||MM.over)return;$("mmw").textContent="• ".repeat(MM.w.length).trim();$("mmin").disabled=false;$("mmin").focus()},Math.max(600,2200-MM.lv*120))}
+$("mmgo").onclick=()=>{stopGames();MM={lv:1,lives:3,over:false};$("mmlv").textContent=1;$("mml").textContent="❤️❤️❤️";mmNext()};
+$("mmin").onkeydown=e=>{if(e.key!=="Enter"||!MM||MM.over)return;e.stopPropagation();const ok=$("mmin").value.trim().toLowerCase()===MM.w;
+  if(ok){MM.lv++;$("mmlv").textContent=MM.lv;beep(800,.08,"sine",.12)}else{MM.lives--;$("mml").textContent=MM.lives>0?"❤️".repeat(MM.lives):"💔";beep(120,.2,"square",.12);
+    if(MM.lives<=0){MM.over=true;$("mmb").textContent=best("mmbest",MM.lv);$("mmw").textContent="Game over · Level "+MM.lv;$("mmin").disabled=true;return}}
+  $("mmw").textContent=(ok?"✅ ":"❌ ")+MM.w;$("mmin").disabled=true;setTimeout(mmNext,800)};$("mmb").textContent=ls("mmbest")||0;
+// word rush
+function wrDraw(){$("wrq").innerHTML=WR.q.map((w,i)=>i?'<span class="note">'+esc(w)+"</span>":'<b style="color:var(--acc)">'+esc(w)+"</b>").join(" · ")}
+$("wrgo").onclick=()=>{stopGames();WR={score:0,combo:0,q:Array.from({length:6},()=>r(EASY)),end:Date.now()+30000,over:false};$("wrs").textContent=0;$("wrc").textContent=1;wrDraw();$("wrin").value="";$("wrin").focus();
+  WR.iv=setInterval(()=>{const l=Math.max(0,Math.ceil((WR.end-Date.now())/1000));$("wrt").textContent=l;if(l<=0){clearInterval(WR.iv);WR.over=true;$("wrb").textContent=best("wrbest",WR.score);$("wrq").textContent="Time! Score "+WR.score}},250)};
+$("wrin").oninput=()=>{if(!WR||WR.over)return;const v=$("wrin").value;if(!v.endsWith(" "))return;const w=v.trim();$("wrin").value="";
+  if(w===WR.q[0]){WR.combo++;WR.score+=w.length*(1+Math.floor(WR.combo/5));beep(700,.05,"sine",.1)}else{WR.combo=0;beep(120,.15,"square",.1)}
+  $("wrs").textContent=WR.score;$("wrc").textContent=1+Math.floor(WR.combo/5);WR.q.shift();WR.q.push(r(EASY));wrDraw()};$("wrb").textContent=ls("wrbest")||0;
 reset();syncFilters();showView(location.hash.slice(1));authUI();loadChamp();$("dlb").onclick=$("lb").onclick;setInterval(()=>{loadLb();if(daily)loadDaily()},30000);
 </script>
 </body>
