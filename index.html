@@ -22,6 +22,7 @@ h2{font-size:1.15rem;margin:0 0 .75rem}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem 1.25rem;display:grid;gap:.75rem}
 .row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
 .lbl{color:var(--mute);min-width:6.5rem}
+button:disabled{opacity:.4;cursor:not-allowed}
 button,select{font:inherit;font-weight:600;border-radius:10px;padding:.5rem 1rem;min-height:40px;cursor:pointer;border:2px solid var(--acc);background:var(--acc);color:var(--on)}
 .opt,select{background:var(--panel);color:var(--ink);border-color:var(--line)}
 .opt.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
@@ -218,10 +219,17 @@ async function save(s){if(!myName)return;const m=$("pbmsg");
   else m.textContent="Saved. Your personal best here: "+pb.wpm+" WPM, "+pb.acc+"%";
   if(!pb||s.wpm>pb.wpm||(s.wpm===pb.wpm&&s.acc>pb.acc))pb={wpm:s.wpm,acc:s.acc};loadLb();loadHist()}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-async function loadHist(){if(!uid)return;const {data,error}=await sb.from("scores").select("created_at,duration,level,extras,wpm,acc").eq("user_id",uid).order("created_at",{ascending:false}).limit(25);
-  if(error){$("hl").textContent="Couldn’t load your history.";return}if(!data.length){$("hl").textContent="No tests yet. Finish one to start your history.";return}
+const PER=10;
+async function loadHist(pg=0){if(!uid)return;
+  const {data,error,count}=await sb.from("scores").select("created_at,duration,level,extras,wpm,acc",{count:"exact"}).eq("user_id",uid).order("created_at",{ascending:false}).range(pg*PER,pg*PER+PER-1);
+  if(error){$("hl").textContent="Couldn’t load your history.";return}
+  const pages=Math.max(1,Math.ceil((count||0)/PER));
+  if(pg>0&&!data.length){loadHist(pages-1);return}
+  if(!data.length){$("hl").textContent="No tests yet. Finish one to start your history.";return}
   $("hl").innerHTML='<table><tr><th>When</th><th>Test</th><th class="n">WPM</th><th class="n">Accuracy</th></tr>'+data.map(x=>{const d=new Date(x.created_at);
-    return"<tr><td>"+d.toLocaleDateString([], {day:"numeric",month:"short"})+" "+d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+"</td><td>"+durLabel(x.duration)+" · "+esc(x.level)+(x.extras?" · "+esc(x.extras.replace("p","✍️").replace("n","🔢").replace("h","🧠")):"")+'</td><td class="n">'+x.wpm+'</td><td class="n">'+x.acc+"%</td></tr>"}).join("")+"</table>"}
+    return"<tr><td>"+d.toLocaleDateString([], {day:"numeric",month:"short"})+" "+d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+"</td><td>"+durLabel(x.duration)+" · "+esc(x.level)+(x.extras?" · "+esc(x.extras.replace("p","✍️").replace("n","🔢").replace("h","🧠")):"")+'</td><td class="n">'+x.wpm+'</td><td class="n">'+x.acc+"%</td></tr>"}).join("")+
+    '</table><div class="row" style="justify-content:space-between;margin-top:.75rem"><button class="opt" id="hprev"'+(pg===0?" disabled":"")+'>◀ Previous</button><span class="note">Page '+(pg+1)+" of "+pages+" · "+count+' tests</span><button class="opt" id="hnext"'+(pg>=pages-1?" disabled":"")+'>Next ▶</button></div>';
+  $("hprev").onclick=()=>loadHist(pg-1);$("hnext").onclick=()=>loadHist(pg+1)}
 
 // ---- leaderboard with filters ----
 function syncFilters(){const fd=$("fd"),list=TIMES.slice();if(!TIMES.find(t=>t[0]===T))list.push([T,durLabel(T)]);
