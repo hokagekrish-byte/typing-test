@@ -91,6 +91,8 @@ input[type=color]{width:40px;height:34px;padding:0;border:0;background:none;bord
 .seg button{flex:1;border:0;border-radius:0;background:var(--panel);color:var(--ink);min-height:38px;padding:.4rem .7rem}.seg button.on{background:var(--acc);color:var(--on)}
 input[type=range]{width:100%;accent-color:var(--acc)}
 #cprev{font-family:var(--tf,"IBM Plex Mono",monospace);font-size:calc(1.1rem*var(--ts,1));padding:.8rem 1rem;background:var(--panel);border-radius:12px;line-height:1.9;letter-spacing:.015em}
+#spstage{position:relative;height:270px;overflow:hidden;background:var(--bg);border:1px solid var(--line);border-radius:16px;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+#spscroll{position:absolute;left:0;right:0;top:0;padding:0 1.5rem;font-size:clamp(1.3rem,3.4vw,1.9rem);line-height:1.75;text-align:center;will-change:transform}#spscroll span.sd{opacity:.45}#spscroll span.cw{color:var(--acc);font-weight:700;opacity:1}
 .vh,[hidden]{display:none!important}
 .nav{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);padding:.5rem 1rem}
 .nav-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:.5rem;justify-content:space-between;position:relative}
@@ -149,10 +151,16 @@ body.rm *{animation:none!important;transition:none!important}
 <div class="row"><b>Score <span id="wrs">0</span></b><b>Combo ×<span id="wrc">1</span></b><b>Time <span id="wrt">30</span></b><span class="note">Best: <span id="wrb">0</span></span></div>
 <div id="wrq" style="font-family:'IBM Plex Mono',monospace;font-size:1.3rem;line-height:2;padding:.6rem 0">Press Start</div>
 <div class="row"><input class="t" id="wrin" placeholder="Type, then Space" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Word rush input"><button id="wrgo">Start</button></div></section>
-<section class="card" data-v="speak"><h2>🎤 Speaking practice</h2><p class="note">Listen, then read the sentence aloud. Your browser’s speech recognition checks which words it heard (best in Chrome, Edge or Safari; needs microphone permission).</p>
+<section class="card" data-v="speak"><h2>🎤 Speaking practice</h2>
+<p class="note">1️⃣ Pick a type and level &nbsp;·&nbsp; 2️⃣ Choose a scroll speed &nbsp;·&nbsp; 3️⃣ Press Start and read aloud while the text scrolls (the gold word is where you should be). Scoring works best in Chrome, Edge or Safari and needs microphone permission.</p>
+<div class="row" id="spk"><span class="lbl">Type</span></div>
 <div class="row" id="spd"><span class="lbl">Difficulty</span></div>
-<div class="row"><select id="splang" aria-label="Accent"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="en-IN">English (India)</option></select></div>
-<div id="sptxt" style="font-size:1.4rem;line-height:1.6"></div><div class="row"><button class="opt" id="sphear">🔊 Hear it</button><button id="spmic">🎤 Speak</button><button class="opt" id="spnext">Next sentence ▶</button></div><div id="spres" aria-live="polite"></div></section>
+<div class="row"><span class="lbl">Speed <b id="spsv"></b></span><input type="range" id="spspd" min="60" max="240" step="5" value="130" aria-label="Scroll speed in words per minute" style="max-width:340px"><span class="note">Normal speech is about 130 to 150 WPM</span></div>
+<div class="row" id="spp"><span class="lbl">Quick speed</span></div>
+<div class="row"><span class="lbl">Accent</span><select id="splang" aria-label="Accent"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="en-IN">English (India)</option></select></div>
+<div id="spstage"><div id="spscroll"></div></div>
+<div class="row"><button id="spgo">▶ Start</button><button class="opt" id="sppause" disabled>⏸ Pause</button><button class="opt" id="spnew">New passage</button><button class="opt" id="sphear">🔊 Hear it</button><span class="note" id="spst"></span></div>
+<div id="spres" aria-live="polite"></div></section>
 <section class="card" data-v="daily"><h2>📅 Daily Challenge</h2><p class="note" style="margin:0">Same passage for everyone · 60 seconds · <b id="dd"></b> · a new one starts at 00:00 UTC (5:30 AM IST). Click the passage or press Enter to start.</p></section>
 <section class="card" id="tcard" data-v="test daily lessons">
 <div class="bar"><span id="timer"><b>0:30</b> left</span><span><b id="wpm">0</b> wpm</span><span><b id="acc">100</b>% accuracy</span></div>
@@ -170,7 +178,7 @@ body.rm *{animation:none!important;transition:none!important}
 <div class="row"><button id="share">📤 Share result</button><button class="opt" id="chal">⚔️ Challenge a friend</button><button id="nextl" hidden>Next lesson ▶</button><button class="opt" id="again">Try again</button><span class="note" id="shn"></span></div></section>
 
 <section class="card" data-v="daily"><h2>Today’s leaderboard</h2><div id="dlb" class="tw note">Loading…</div></section>
-<details class="card" data-v="test" id="cust"><summary>🎨 Customize: themes, colors, font and eye comfort</summary><div id="cg" class="cg"></div></details>
+<details class="card" data-v="test" id="cust"><summary>🎨 Customize: colors, font and eye comfort</summary><div id="cg" class="cg"></div></details>
 <section class="card" data-v="test board"><h2 id="lbt">Leaderboard</h2><div id="champ" class="pb"></div>
 <div class="row"><select id="fd" aria-label="Duration"></select><select id="fl" aria-label="Difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select><select id="fp" aria-label="Time period"><option value="all">All time</option><option value="week">This week</option><option value="today">Today</option></select></div>
 <div id="lb" class="tw note">Loading…</div></section>
@@ -381,7 +389,7 @@ function showView(v){if(!VIEWS.includes(v)||(v==="admin"&&!owner))v="test";
   $("chbox").hidden=mode!=="challenge";if(mode==="challenge")$("chbox").textContent="⚔️ "+chInfo.name+" challenges you: beat "+chInfo.wpm+" WPM · "+durLabel(T)+" · "+levelName()+xLabel(extras());
   document.querySelectorAll("#menu>a[data-go]").forEach(a=>a.dataset.go===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   $("menu").classList.remove("open");$("burger").setAttribute("aria-expanded","false");
-  if(v==="board"||v==="test"){loadChamp()}if(v==="profile")loadProfile();if(v==="admin")loadAdmin();if(v==="lessons"){loadLessons();loadWeak()}if(v==="speak")spShow();if(v!=="game")stopGames();else showGame(curGame);scrollTo(0,0)}
+  if(v==="board"||v==="test"){loadChamp()}if(v==="profile")loadProfile();if(v==="admin")loadAdmin();if(v==="lessons"){loadLessons();loadWeak()}if(v==="speak")spShow();if(v!=="speak")spStop();document.querySelector(".brand").textContent=v==="speak"?"🎤 Speaking":"⌨️ Typing Test";document.title=v==="speak"?"Speaking Practice":"Typing Speed Test";if(v!=="game")stopGames();else showGame(curGame);scrollTo(0,0)}
 addEventListener("hashchange",()=>showView(location.hash.slice(1)));
 document.addEventListener("click",e=>{if(!e.target.closest(".nav"))$("menu").classList.remove("open")});
 $("burger").onclick=()=>{const o=$("menu").classList.toggle("open");$("burger").setAttribute("aria-expanded",o)};
@@ -408,22 +416,61 @@ async function loadWeak(){const box=$("wk");if(!uid){box.textContent="Log in and
   box.innerHTML="<p>Your trickiest keys: "+w.map(x=>"<kbd>"+esc(x.k)+"</kbd> "+Math.round(x.err/x.att*100)+"%").join(" · ")+'</p><button id="wkgo">Practice weak keys (60 sec)</button>';
   $("wkgo").onclick=()=>{setMode("weak",{text:weakText(w.map(x=>x.k)),T:60});showView("lessons");$("tcard").scrollIntoView({behavior:rm?"auto":"smooth"})}}
 // ---- speaking practice ----
-const SENT={easy:["I like tea.","The sun is hot today.","My name is Krish.","Please open the door.","We play in the park.","This is my blue bag."],
-normal:["Could you tell me how to get to the station?","The weather is lovely this morning.","My favourite subject at university is tourism.","Please speak slowly so that I can understand you.","Rajasthan is famous for its forts, palaces and culture.","Reading aloud every day improves your pronunciation."],
-hard:["She sells seashells by the seashore.","Peter Piper picked a peck of pickled peppers.","Technology is changing the way entrepreneurs communicate internationally.","The thirty-three thieves thought that they thrilled the throne throughout Thursday.","Unquestionably, comprehensive preparation guarantees extraordinary performance.","Red lorry, yellow lorry, red lorry, yellow lorry."]};
-let sl="easy";const curS=()=>SENT[sl][si%SENT[sl].length];
-let si=0;
-["easy","Easy","normal","Normal","hard","Hard"].forEach((v,i,a)=>{if(i%2)return;const b=document.createElement("button");b.className="opt"+(v===sl?" on":"");b.textContent=a[i+1];b.onclick=()=>{$("spd").querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");sl=v;si=0;spShow()};$("spd").appendChild(b)});
-function spShow(){$("sptxt").textContent=curS();$("spres").innerHTML=""}
-$("sphear").onclick=()=>{if(!window.speechSynthesis){$("spres").textContent="Your browser can’t read text aloud.";return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(curS());u.lang=$("splang").value;u.rate=.9;speechSynthesis.speak(u)};
-$("spnext").onclick=()=>{si=(si+1)%SENT[sl].length;spShow()};
-$("spmic").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("spres").textContent="Speech recognition isn’t supported in this browser. Try Chrome, Edge or Safari.";return}
-  const rc=new SR();rc.lang=$("splang").value;rc.interimResults=false;rc.maxAlternatives=1;$("spmic").textContent="🎙️ Listening…";
-  rc.onresult=e=>spScore(e.results[0][0].transcript);rc.onerror=e=>$("spres").textContent="❌ "+(e.error==="not-allowed"?"Microphone permission was blocked.":e.error==="no-speech"?"I didn’t hear anything. Try again.":e.error);
-  rc.onend=()=>$("spmic").textContent="🎤 Speak";try{rc.start()}catch(e){}};
-function spScore(h){const norm=t=>t.toLowerCase().replace(/[^a-z0-9' ]/g,"").split(/\s+/).filter(Boolean),pool=norm(h),tw=curS().split(" ");let hit=0;
-  const html=tw.map(w=>{const i=pool.indexOf(norm(w)[0]);if(i>-1){pool.splice(i,1);hit++;return'<span class="c">'+esc(w)+"</span>"}return'<span class="w">'+esc(w)+"</span>"}).join(" "),pct=Math.round(hit/tw.length*100);
-  $("spres").innerHTML="<p style='font-size:1.2rem'>"+html+"</p><p><b>"+pct+"%</b> of words matched"+(pct>=90?" 🎉 Excellent!":pct>=60?" 👍 Good, try once more.":" Keep practising, listen first.")+'</p><p class="note">I heard: “'+esc(h)+"”</p>"}
+const PASS={
+easy:["I like to drink tea in the morning. The sun is warm and the sky is blue. My friends and I play in the park after school. Then we go home, eat dinner, and read a book before bed.","Our teacher is very kind. She helps us learn new words every day. We read short stories, write small sentences, and speak clearly in class. Practice makes us better."],
+normal:["Rajasthan is famous for its forts, palaces, deserts and colourful festivals. Every year, travellers from many countries visit Jaipur, Udaipur and Jaisalmer to enjoy the culture, the food and the warm hospitality of the local people.","Technology has changed the way we learn and work. Students can now attend classes online, share ideas instantly and find answers in seconds, but they still need discipline, patience and regular practice to succeed.","A good speaker pauses at the right moments, breathes calmly and pronounces every word clearly. Confidence does not appear overnight; it grows slowly through preparation, repetition and honest feedback from others."],
+hard:["She sells seashells by the seashore, and the shells she sells are surely seashells. Peter Piper picked a peck of pickled peppers, but where is the peck of pickled peppers Peter Piper picked? Thirty-three thirsty thieves thought they thrilled the throne throughout Thursday.","The entrepreneur's comprehensive presentation emphasised environmental sustainability, international collaboration and unprecedented technological advancement, while the sceptical committee questioned whether such ambitious infrastructure could realistically be completed within the stipulated timeframe.","Red lorry, yellow lorry, red lorry, yellow lorry. Unique New York, unique New York, you know you need unique New York. The sixth sick sheikh's sixth sheep is sick, and Betty Botter bought some butter but said the butter's bitter."],
+extreme:["The Archbishop's unconstitutionally disproportionate counterrevolutionary regulations notwithstanding, the parliamentary subcommittee's characteristically meticulous investigation concluded that the interdepartmental miscommunication, exacerbated by incomprehensibly bureaucratic administrative procedures, was fundamentally unjustifiable.","Statistically significant physiological phenomena, particularly those concerning cardiovascular pharmaceuticals, necessitate extraordinarily rigorous epidemiological methodologies; otherwise, researchers inadvertently misrepresent correlations as causations, undermining the credibility of interdisciplinary scientific communication.","Round the rugged rocks the ragged rascal ran. Fresh French fried fish, fresh French fried fish. The sixth sick sheikh's sixth sheep's sick. Pad kid poured curd pulled cod. Irish wristwatch, Swiss wristwatch. Which wristwatches are Swiss wristwatches? Statistically, unquestionably, otorhinolaryngologists occasionally mispronounce counterintuitive terminology."]};
+const TWIST={
+easy:["Red lorry, yellow lorry. Red lorry, yellow lorry. Six slippery snails slid slowly seaward. Big black bugs bit a big black bear, and the big black bear bit the big black bugs back.","Fuzzy Wuzzy was a bear. Fuzzy Wuzzy had no hair. Fuzzy Wuzzy was not very fuzzy, was he? A big bug bit the little beetle, but the little beetle bit the big bug back."],
+normal:["How much wood would a woodchuck chuck if a woodchuck could chuck wood? He would chuck, he would, as much as he could, and chuck as much wood as a woodchuck would if a woodchuck could chuck wood.","Betty Botter bought some butter, but she said the butter's bitter. If I put it in my batter, it will make my batter bitter. So she bought a bit of better butter, and it made her bitter batter better."],
+hard:["Peter Piper picked a peck of pickled peppers. A peck of pickled peppers Peter Piper picked. If Peter Piper picked a peck of pickled peppers, where is the peck of pickled peppers Peter Piper picked?","She sells seashells by the seashore. The shells she sells are surely seashells. So if she sells shells on the seashore, I am sure she sells seashore shells."],
+extreme:["Rubber baby buggy bumpers. Unique New York, unique New York, you know you need unique New York. The sixth sick sheikh's sixth sheep's sick. Pad kid poured curd pulled cod.","Thirty three thousand thieves thought that they thrilled the throne throughout Thursday. Fred fed Ted bread, and Ted fed Fred bread. Which witch switched the Swiss wristwatches while Swiss witches watched?"]};
+const QUOTE={
+easy:["Dream big and work hard. The best way to predict the future is to create it. Every morning is a new beginning, so smile and begin again.","Your heart is a garden, so plant kind words. The moon sings softly to the quiet night, and every star remembers your name."],
+normal:["Some words are never spoken, yet the heart understands them well. Like the silence between two raindrops, love keeps its own sweet tale. You walked into my story like a gentle morning breeze, and every ordinary day began to feel like a poem.","Success is not a destination but a journey of small and patient steps. Fall seven times, stand up eight, and let your courage grow louder than your doubts."],
+hard:["All the world's a stage, and all the men and women merely players. They have their exits and their entrances, and one man in his time plays many parts. To thine own self be true, and it must follow, as the night the day, thou canst not then be false to any man.","The night wrote verses on the windows of my heart, and every unsent letter of the moon became a quiet prayer. If longing had a language, it would be this: the soft, unfinished sentence that your name leaves on my lips each evening."],
+extreme:["In the cathedral of silence, memory lights a thousand fragile candles, and each flame whispers what the lips could never dare to confess. Though distance may unravel every map and years may erase the footprints of our wandering, the heart, that stubborn cartographer, still draws your horizon on every blank page of the sky.","It is not the critic who counts, nor the one who points out how the strong man stumbles. The credit belongs to the person who is actually in the arena, whose face is marred by dust and sweat and blood, who strives valiantly, who errs, and who comes short again and again, because there is no effort without error."]};
+const BANK={para:PASS,twist:TWIST,quote:QUOTE};
+let spLvl="hard",spText="",spW=[],spRun=null,spLast=-1,spCat="para",spCd=0,spHi=-1;
+[["easy","Easy"],["normal","Normal"],["hard","Hard"],["extreme","Extreme 🔥"]].forEach(([v,l])=>{const b=document.createElement("button");b.className="opt"+(v===spLvl?" on":"");b.textContent=l;
+  b.onclick=()=>{$("spd").querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");spLvl=v;spStop();spPick()};$("spd").appendChild(b)});
+[["para","📄 Paragraph"],["twist","🌀 Tongue twister"],["quote","💬 Quotes & Shayari"]].forEach(([v,l])=>{const b=document.createElement("button");b.className="opt"+(v===spCat?" on":"");b.textContent=l;
+  b.onclick=()=>{$("spk").querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");spCat=v;spStop();spPick()};$("spk").appendChild(b)});
+[["Slow",90],["Normal",130],["Fast",170],["Rapid",210]].forEach(([l,v])=>{const b=document.createElement("button");b.className="opt";b.textContent=l+" · "+v;b.onclick=()=>{$("spspd").value=v;$("spspd").oninput()};$("spp").appendChild(b)});
+const spWpm=()=>+$("spspd").value;
+function spClear(){[...$("spscroll").children].forEach(x=>x.className="");spHi=-1}
+function spMark(p){const k=Math.min(spW.length-1,Math.floor(p*spW.length)),sp=$("spscroll").children;if(k===spHi||!sp[k])return;for(let i=Math.max(0,spHi);i<=k;i++)sp[i].className=i<k?"sd":"cw";spHi=k}
+function spPlace(p){if(p===0&&spHi!==-1)spClear();const st=$("spstage").clientHeight,h=$("spscroll").offsetHeight,y0=st*.6;$("spscroll").style.transform="translateY("+(y0-p*(y0+h))+"px)"}
+function spPick(){const a=BANK[spCat][spLvl];let i;do{i=Math.floor(Math.random()*a.length)}while(a.length>1&&i===spLast);spLast=i;spText=a[i];spW=spText.split(/\s+/);
+  $("spscroll").innerHTML=spW.map(w=>"<span>"+esc(w)+"</span>").join(" ");$("spres").innerHTML="";$("spst").textContent=spW.length+" words";spPlace(0)}
+function spShow(){if(!spRun)spPick()}
+$("spsv").textContent=spWpm()+" WPM";
+$("spspd").oninput=()=>{$("spsv").textContent=spWpm()+" WPM";if(spRun&&!spRun.done){const p=spRun.el/spRun.dur;spRun.dur=spW.length/spWpm()*60+2;spRun.el=p*spRun.dur}};
+function spLoop(now){const r0=spRun;if(!r0||r0.paused||r0.done)return;if(r0.last)r0.el+=(now-r0.last)/1000;r0.last=now;const p=Math.min(1,r0.el/r0.dur);spPlace(p);spMark(p);
+  if(p>=1){spEnd();return}r0.raf=requestAnimationFrame(spLoop)}
+function spListen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("spst").textContent="Speech recognition isn’t supported here, but you can still read along. Try Chrome, Edge or Safari for scoring.";return}
+  const rc=new SR();rc.lang=$("splang").value;rc.continuous=true;rc.interimResults=false;
+  rc.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal&&spRun)spRun.heard.push(e.results[i][0].transcript)};
+  rc.onerror=e=>{if(e.error==="not-allowed"){$("spst").textContent="❌ Microphone permission was blocked."}};
+  rc.onend=()=>{if(spRun&&!spRun.done&&!spRun.paused){try{rc.start()}catch(x){}}};try{rc.start();spRun.rc=rc;$("spst").textContent="🎙️ Listening… read aloud"}catch(x){}}
+$("spgo").onclick=()=>{spStop();spRun={el:0,last:0,dur:spW.length/spWpm()*60+2,paused:false,done:false,heard:[],raf:0,rc:null};spPlace(0);$("spres").innerHTML="";$("spgo").textContent="↺ Restart";$("sppause").disabled=false;$("sppause").textContent="⏸ Pause";
+  spListen();spRun.raf=requestAnimationFrame(spLoop)};
+{const _go=$("spgo").onclick;$("spgo").onclick=()=>{if(spCd){spStop();return}spStop();let n=3;$("spgo").textContent="✖ Cancel";
+  (function t(){$("spst").textContent="Get ready… "+n+" (start reading when the text moves)";if(n--===0){spCd=0;_go();return}spCd=setTimeout(t,800)})()}}
+$("sppause").onclick=()=>{if(!spRun||spRun.done)return;if(!spRun.paused){spRun.paused=true;cancelAnimationFrame(spRun.raf);try{spRun.rc&&spRun.rc.stop()}catch(x){}$("sppause").textContent="▶ Resume";$("spst").textContent="Paused"}
+  else{spRun.paused=false;spRun.last=0;$("sppause").textContent="⏸ Pause";try{spRun.rc&&spRun.rc.start();$("spst").textContent="🎙️ Listening… read aloud"}catch(x){}spRun.raf=requestAnimationFrame(spLoop)}};
+$("spnew").onclick=()=>{spStop();spPick()};
+$("sphear").onclick=()=>{if(!window.speechSynthesis){$("spst").textContent="Your browser can’t read text aloud.";return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(spText);u.lang=$("splang").value;u.rate=Math.max(.6,Math.min(1.6,spWpm()/150));speechSynthesis.speak(u)};
+function spStop(){if(spCd){clearTimeout(spCd);spCd=0}if(window.speechSynthesis)speechSynthesis.cancel();if(spRun){spRun.done=true;cancelAnimationFrame(spRun.raf);try{spRun.rc&&spRun.rc.stop()}catch(x){}spRun=null}
+  $("spgo").textContent="▶ Start";$("sppause").disabled=true;$("sppause").textContent="⏸ Pause";if(spW.length){$("spst").textContent=spW.length+" words";spPlace(0)}}
+function spEnd(){const run=spRun;run.done=true;cancelAnimationFrame(run.raf);$("spst").textContent="Finishing…";$("sppause").disabled=true;setTimeout(()=>{try{run.rc&&run.rc.stop()}catch(x){}},1200);setTimeout(()=>spScore(run),2000)}
+function spScore(run){const norm=w=>w.toLowerCase().replace(/[^a-z0-9']/g,""),Tt=spW.map(norm),Hh=run.heard.join(" ").split(/\s+/).map(norm).filter(Boolean),n=Tt.length,m=Hh.length;
+  const d=Array.from({length:n+1},()=>new Array(m+1).fill(0));for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)d[i][j]=Tt[i-1]===Hh[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);
+  const hit=new Array(n).fill(false);let i=n,j=m;while(i>0&&j>0){if(Tt[i-1]===Hh[j-1]){hit[i-1]=true;i--;j--}else if(d[i-1][j]>=d[i][j-1])i--;else j--}
+  const got=hit.filter(Boolean).length,pct=n?Math.round(got/n*100):0,k="spbest-"+spCat+"-"+spLvl,bst=Math.max(+ls(k)||0,pct);if(m)ls(k,String(bst));
+  $("spgo").textContent="▶ Start";$("spst").textContent=spW.length+" words";spRun=null;spPlace(0);
+  $("spres").innerHTML=m?"<p style='font-size:1.15rem'><b>"+pct+"%</b> of words matched ("+got+" of "+n+") at "+spWpm()+" WPM"+(pct>=90?" 🎉 Excellent!":pct>=70?" 👍 Good. Try a faster speed!":" Keep practising. Slow the scroll down and try again.")+"</p><p class='note'>Best at this level: "+bst+"%</p><p style='line-height:1.9'>"+spW.map((w,q)=>'<span class="'+(hit[q]?"c":"w")+'">'+esc(w)+"</span>").join(" ")+"</p>":"<p>I didn’t hear any speech. Check that your microphone is allowed, then try again.</p>"}
 // ---- avatars, titles, champion ----
 const titleFor=w=>w>=90?"Lightning":w>=70?"Speedster":w>=50?"Swift":w>=30?"Typist":"Rookie";
 const avHtml=(a,z=26)=>!a?"":/^http/.test(a)?'<img class="av" src="'+esc(a)+'" alt="" width="'+z+'" height="'+z+'" style="width:'+z+"px;height:"+z+'px">':'<span style="font-size:'+Math.round(z*.8)+'px;margin-right:.35rem">'+esc(a)+"</span>";
@@ -458,8 +505,7 @@ const THEMES=[["","Auto","#F3F2EE","#D9A13B"],["light","Light","#F3F2EE","#D9A13
 const ACCS=["#D9A13B","#E0705A","#D9638F","#9A7BE0","#5B8DEF","#3FB6C4","#4FAE7B","#A3B85C"];
 const FONTS=[["","Mono","'IBM Plex Mono',monospace"],["Sora, sans-serif","Modern","Sora,sans-serif"],["Lora, serif","Serif","Lora,serif"],["'Atkinson Hyperlegible', sans-serif","Easy read","'Atkinson Hyperlegible',sans-serif"],["'Courier New', monospace","Courier","'Courier New',monospace"]];
 function buildCustom(){const grp=(t,h)=>'<div class="cp"><h3>'+t+"</h3>"+h+"</div>";
-  $("cg").innerHTML=grp("Theme",'<div class="tg">'+THEMES.map(t=>'<button class="tile" data-th="'+t[0]+'" style="background:'+t[2]+";color:"+t[3]+'" aria-label="'+t[1]+' theme"><i style="background:'+t[3]+'"></i>'+t[1]+"</button>").join("")+"</div>")+
-  grp("Accent color",'<div class="row">'+ACCS.map(c=>'<button class="sw" data-ac="'+c+'" style="background:'+c+'" aria-label="Accent '+c+'"></button>').join("")+'<input type="color" id="cacc" aria-label="Custom accent color"></div><button class="opt" id="cres">Reset all</button>')+
+  $("cg").innerHTML=grp("Accent color",'<div class="row">'+ACCS.map(c=>'<button class="sw" data-ac="'+c+'" style="background:'+c+'" aria-label="Accent '+c+'"></button>').join("")+'<input type="color" id="cacc" aria-label="Custom accent color"></div><button class="opt" id="cres">Reset all</button>')+
   grp("Typing font",'<div class="seg" id="sfont">'+FONTS.map(f=>'<button data-f="'+esc(f[0])+'" style="font-family:'+f[2]+'">'+f[1]+"</button>").join("")+"</div>")+
   grp("Caret",'<div class="seg" id="scar"><button data-c="">Line</button><button data-c="cb">Block</button><button data-c="cu">Underline</button></div>')+
   grp("Text size",'<input type="range" id="csize" min="0.85" max="1.6" step="0.05" aria-label="Text size">')+
